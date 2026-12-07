@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bubutchki's Kitchen</title>
+<meta name="description" content="Christmas recipes with built in kitchen timers, a large step by step cook mode and Bubutchki the cat in a Santa hat.">
+<meta name="theme-color" content="#0f4a36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bubutchki">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero band">
+  <div class="hero-in">
+    <div class="htext">
+      <a class="back" id="hBack" href="#" hidden>All recipes</a>
+      <h1 id="hTitle" tabindex="-1">Bubutchki's Kitchen</h1>
+      <p class="lede" id="hLede">Christmas recipes with kitchen timers built in.</p>
+      <ul class="meta" id="hMeta"></ul>
+      <div class="hacts">
+        <span id="hActs" class="hacts-own"></span>
+        <span class="sizes" role="group" aria-label="Text size">
+          <button class="btn" data-act="smaller" aria-label="Smaller text">A−</button>
+          <button class="btn" data-act="bigger" aria-label="Larger text">A+</button>
+        </span>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 360 210" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Bubutchki the cat in a Santa hat, sitting between a bowl of cherries and a pumpkin">
+      <g fill="#ffffff" opacity=".45">
+        <circle cx="14" cy="62" r="2.2"/><circle cx="44" cy="100" r="1.6"/><circle cx="10" cy="140" r="2"/><circle cx="96" cy="72" r="1.8"/><circle cx="104" cy="122" r="2.4"/><circle cx="150" cy="58" r="1.6"/><circle cx="196" cy="56" r="2.2"/><circle cx="240" cy="70" r="1.6"/><circle cx="266" cy="104" r="2"/><circle cx="342" cy="66" r="2.4"/><circle cx="350" cy="120" r="1.6"/><circle cx="320" cy="92" r="1.4"/><circle cx="66" cy="132" r="1.4"/><circle cx="30" cy="80" r="1.2"/>
+      </g>
+      <path d="M-10 12 Q90 54 180 22 Q270 54 370 12" fill="none" stroke="#06261b" stroke-width="3"/>
+      <g id="bulbs"></g>
+      <rect x="-2000" y="180" width="4400" height="40" fill="#6b3f22"/>
+      <rect x="-2000" y="180" width="4400" height="4" fill="#8f5a34"/>
+      <ellipse cx="62" cy="183" rx="34" ry="3.5" fill="#000" opacity=".25"/>
+      <ellipse cx="180" cy="183" rx="46" ry="4" fill="#000" opacity=".25"/>
+      <ellipse cx="298" cy="183" rx="46" ry="4" fill="#000" opacity=".25"/>
+      <g stroke="#4A2B26" stroke-width="2.5">
+        <circle cx="46" cy="160" r="8" fill="#8b1a2e"/><circle cx="62" cy="154" r="8.5" fill="#9c1f33"/><circle cx="78" cy="159" r="8" fill="#8b1a2e"/><circle cx="54" cy="164" r="7" fill="#a3253a"/><circle cx="70" cy="164" r="7" fill="#8b1a2e"/>
+      </g>
+      <g fill="#ffffff" opacity=".7"><circle cx="43" cy="157" r="2"/><circle cx="59" cy="151" r="2.2"/><circle cx="75" cy="156" r="2"/></g>
+      <path d="M30 162 Q32 184 62 184 Q92 184 94 162 Z" fill="#ffffff" stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M34 171 Q62 179 90 171" fill="none" stroke="#D7263D" stroke-width="4"/>
+      <g transform="translate(298 182)" stroke="#4A2B26" stroke-width="3.5">
+        <ellipse cx="-22" cy="-30" rx="24" ry="29" fill="#E8792B"/>
+        <ellipse cx="22" cy="-30" rx="24" ry="29" fill="#C95A17"/>
+        <ellipse cx="0" cy="-31" rx="24" ry="31" fill="#F08A35"/>
+        <path d="M-34 -46 Q-40 -30 -35 -14" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M-8 -50 Q-11 -34 -8 -16" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M-3 -60 Q-4 -72 4 -78 L9 -74 Q3 -69 4 -60 Z" fill="#7A5A2A" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M4 -66 Q16 -77 25 -68 Q16 -61 6 -64 Z" fill="#3F7D3A" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <svg class="cat" id="cat" x="112" y="38" width="135" height="150" viewBox="-4 -20 128 142" data-face="open">
+        <defs>
+          <g id="sq-sil">
+            <path d="M26 40 L27 14 Q28 7 34 10 L52 22 Z"/>
+            <path d="M94 40 L93 14 Q92 7 86 10 L68 22 Z"/>
+            <ellipse cx="31" cy="101" rx="12" ry="10"/>
+            <ellipse cx="89" cy="101" rx="12" ry="10"/>
+            <ellipse cx="60" cy="83" rx="38" ry="29"/>
+            <ellipse cx="60" cy="50" rx="38" ry="31"/>
+          </g>
+          <path id="sq-tail" d="M90 98 C105 100 113 88 110 74 C108 64 101 60 97 66"/>
+        </defs>
+        <g class="hop"><g class="breathe">
+          <g class="tail" fill="none" stroke-linecap="round">
+            <use href="#sq-tail" class="s-line" stroke-width="15"/>
+            <use href="#sq-tail" class="s-fur" stroke-width="9.5"/>
+          </g>
+          <use href="#sq-sil" class="f-line s-line" stroke-width="5" stroke-linejoin="round"/>
+          <use href="#sq-sil" class="f-fur"/>
+          <path class="f-pink" d="M31 31 L31 17 Q32 13 35 15 L45 22 Z"/>
+          <path class="f-pink" d="M89 31 L89 17 Q88 13 85 15 L75 22 Z"/>
+          <ellipse class="f-cream" cx="60" cy="92" rx="21" ry="16"/>
+          <ellipse class="f-cream" cx="60" cy="65" rx="13.5" ry="8.5"/>
+          <g>
+            <ellipse class="f-cream s-line" cx="47" cy="109" rx="9.5" ry="6" stroke-width="2.5"/>
+            <path class="s-line" d="M44 110v2.6M50 110v2.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse class="f-cream s-line" cx="73" cy="109" rx="9.5" ry="6" stroke-width="2.5"/>
+            <path class="s-line" d="M70 110v2.6M76 110v2.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <ellipse class="f-pink blush" cx="32" cy="61" rx="6.5" ry="3.8"/>
+          <ellipse class="f-pink blush" cx="88" cy="61" rx="6.5" ry="3.8"/>
+          <path class="s-face whiskers" d="M27 62 L16 60 M27 66 L17 68 M93 62 L104 60 M93 66 L103 68" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="face-open">
+            <g class="eye">
+              <ellipse class="f-eye" cx="45" cy="47" rx="9" ry="10.5"/>
+              <ellipse class="f-pupil" cx="45.6" cy="48" rx="4.4" ry="6.6"/>
+              <circle cx="41.6" cy="42.6" r="3.6" fill="#fff"/>
+              <circle cx="48.2" cy="51.8" r="1.6" fill="#fff"/>
+            </g>
+            <g class="eye">
+              <ellipse class="f-eye" cx="75" cy="47" rx="9" ry="10.5"/>
+              <ellipse class="f-pupil" cx="75.6" cy="48" rx="4.4" ry="6.6"/>
+              <circle cx="71.6" cy="42.6" r="3.6" fill="#fff"/>
+              <circle cx="78.2" cy="51.8" r="1.6" fill="#fff"/>
+            </g>
+          </g>
+          <g class="face-happy s-face" fill="none" stroke-width="3.2" stroke-linecap="round">
+            <path d="M37 50 Q45 40 53 50"/>
+            <path d="M67 50 Q75 40 83 50"/>
+          </g>
+          <path class="f-nose" d="M56.5 60.5 Q60 58.6 63.5 60.5 Q62 63.6 60 64 Q58 63.6 56.5 60.5 Z"/>
+          <path class="s-mouth" d="M60 64 V65.6 M55.4 65.4 Q57.7 68.6 60 65.6 Q62.3 68.6 64.6 65.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="rotate(-8 60 22)">
+            <path d="M33 20 C36 2 50 -12 66 -14 C80 -15 92 -9 98 -2 C92 -1 89 4 88 12 L87 20 Z" fill="#D7263D"/>
+            <path d="M74 -14 C84 -13 92 -9 98 -2 C92 -1 89 4 88 12 L87 20 L78 20 C80 6 80 -4 74 -14 Z" fill="#A8152B"/>
+            <path d="M40 16 C43 4 52 -6 62 -9" fill="none" stroke="#FF8A95" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+            <path d="M33 20 C36 2 50 -12 66 -14 C80 -15 92 -9 98 -2 C92 -1 89 4 88 12 L87 20" fill="none" class="s-line" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="26" y="15" width="68" height="14" rx="7" fill="#ffffff" class="s-line" stroke-width="4"/>
+            <g fill="#E4DEEA"><circle cx="36" cy="22" r="2.2"/><circle cx="50" cy="20" r="1.8"/><circle cx="63" cy="23" r="2.2"/><circle cx="77" cy="20" r="1.8"/><circle cx="86" cy="23" r="2"/></g>
+            <g class="pom"><circle cx="101" cy="4" r="8" fill="#ffffff" class="s-line" stroke-width="4"/><circle cx="103" cy="7" r="3" fill="#E4DEEA"/></g>
+          </g>
+        </g></g>
+      </svg>
+    </svg>
+  </div>
+</header>
+
+<main id="view" class="band"></main>
+
+<div class="dock" id="dock" role="region" aria-label="Running timers" hidden></div>
+<div class="sr" id="say" aria-live="assertive"></div>
+<div class="sr" id="note" aria-live="polite"></div>
+
+<dialog id="cook" aria-labelledby="cT">
+  <div class="cook">
+    <div class="ctop"><p class="cn" id="cN">Step 1</p><button class="btn" data-act="close">Close</button></div>
+    <div class="cbody" id="cB"></div>
+    <div class="cfoot"><button class="btn" data-act="back" id="cBack">Back</button><button class="btn red" data-act="next" id="cNext">Done, next step</button></div>
+  </div>
+</dialog>
+
+<dialog id="alarm" aria-labelledby="aT">
+  <svg class="acat cat" id="aCat" viewBox="-4 -20 128 142" data-face="happy" aria-hidden="true"></svg>
+  <h2 id="aT">Timer done</h2>
+  <p id="aL"></p>
+  <button class="btn red" data-act="stop">Stop the alarm</button>
+</dialog>
+
+<script src="qr.js"></script>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

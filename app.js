@@ -1,0 +1,357 @@
+/* Bubutchki's Kitchen: views, timers, alarm, cook mode, install help and QR codes. */
+(() => {
+"use strict";
+const RECIPES = window.RECIPES || [];
+const KEY = "bubutchki-kitchen-v1";
+const SIZES = ["100%", "112%", "125%", "140%"];
+const BASE = new URL("./", location.href).href.split("#")[0];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const view = $("view"), dock = $("dock"), cook = $("cook"), alarm = $("alarm"), catEl = $("cat");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const ICON = {
+  pause: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.2 L19 12 L8 18.8 Z" fill="currentColor"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pumpkin: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-width="3.5"><ellipse cx="-22" cy="-30" rx="24" ry="29" fill="#E8792B"/><ellipse cx="22" cy="-30" rx="24" ry="29" fill="#C95A17"/><ellipse cx="0" cy="-31" rx="24" ry="31" fill="#F08A35"/><path d="M-34 -46 Q-40 -30 -35 -14" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-3 -60 Q-4 -72 4 -78 L9 -74 Q3 -69 4 -60 Z" fill="#7A5A2A" stroke-width="3" stroke-linejoin="round"/><path d="M4 -66 Q16 -77 25 -68 Q16 -61 6 -64 Z" fill="#3F7D3A" stroke-width="2.5" stroke-linejoin="round"/></g></svg>'
+};
+
+/* ── saved state: text size, timers, and per recipe servings and ticks ── */
+let st = {fs: 0, tm: {}, r: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && typeof s === "object") st = {...st, ...s}; } catch (e) {}
+if (!(st.fs >= 0 && st.fs < SIZES.length)) st.fs = 0;
+if (!st.tm || typeof st.tm !== "object") st.tm = {};
+if (!st.r || typeof st.r !== "object") st.r = {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function rs(rc) {
+  const d = st.r[rc.id] || (st.r[rc.id] = {});
+  if (!(d.serv >= rc.min && d.serv <= rc.max)) d.serv = rc.base;
+  if (!Array.isArray(d.got)) d.got = [];
+  if (!Array.isArray(d.done)) d.done = [];
+  return d;
+}
+const findRecipe = id => RECIPES.find(x => x.id === id);
+function stepOf(key) {
+  const [id, i] = key.split(":"); const rc = findRecipe(id);
+  return rc && rc.steps[+i] ? {rc, i: +i, s: rc.steps[+i]} : null;
+}
+
+/* ── amounts ── */
+const FR = {0.25: "¼", 0.5: "½", 0.75: "¾"};
+function nice(v, u) {
+  if (u === "g" || u === "ml") return (v >= 50 ? Math.round(v / 5) * 5 : Math.round(v)) + " " + u;
+  const q = Math.round(v * 4) / 4, w = Math.floor(q), f = +(q - w).toFixed(2);
+  const s = ((w ? String(w) : "") + (FR[f] || "")) || "0";
+  return u ? s + " " + u : s;
+}
+function ingName(g, amt, inStep) {
+  const many = g.u === "" && amt > 1;
+  if (inStep) return many && g.kp ? g.kp : g.k;
+  return many && g.np ? g.np : g.n;
+}
+function fill(rc, x) {
+  const d = rs(rc), f = d.serv / rc.base;
+  return esc(x).replace(/\{(i|n|x):([^}]*)\}/g, (m, a, b) => {
+    if (a === "x") { const [one, more] = b.split("|"); return d.serv > rc.base ? (more || one) : one; }
+    if (a === "i") { const g = rc.ing.find(z => z.id === b); if (!g) return m; const v = g.q * f; return '<b class="amt">' + nice(v, g.u) + "</b> " + esc(ingName(g, v, true)); }
+    const [num, unit] = b.split(" ");
+    return '<b class="amt">' + nice(+num * f, unit || "") + "</b>";
+  });
+}
+
+/* ── QR codes, drawn here so every recipe gets one ── */
+function qrSVG(text, label) {
+  if (typeof window.qrcode !== "function") return "";
+  const q = window.qrcode(0, "M"); q.addData(text); q.make();
+  const n = q.getModuleCount(), b = 3; let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + b) + " " + (r + b) + "h1v1h-1z";
+  return '<svg viewBox="0 0 ' + (n + 2 * b) + " " + (n + 2 * b) + '" role="img" aria-label="' + esc(label) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0f4a36"/></svg>';
+}
+const recipeURL = rc => BASE + "#" + rc.id;
+const installURL = () => BASE + "#install";
+
+/* ── timers ── */
+const left = t => t.end != null ? Math.max(0, t.end - Date.now()) : Math.max(0, t.left || 0);
+function mmss(ms) { const s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return m + ":" + String(s % 60).padStart(2, "0"); }
+function words(ms) { const s = Math.ceil(ms / 1000), m = Math.floor(s / 60), r = s % 60, a = []; if (m) a.push(m + (m === 1 ? " minute" : " minutes")); if (r || !m) a.push(r + (r === 1 ? " second" : " seconds")); return a.join(" "); }
+const anyRunning = () => Object.values(st.tm).some(t => t.end != null);
+let ring = [], tickT = null;
+function say(text, loud) { const el = loud ? $("say") : $("note"); el.textContent = ""; setTimeout(() => { el.textContent = text; }, 60); }
+function ensureTick() { if (!tickT && anyRunning()) tickT = setInterval(tick, 250); }
+function tick() {
+  let fired = false;
+  for (const k of Object.keys(st.tm)) {
+    const t = st.tm[k]; if (t.end == null) continue;
+    const ms = left(t), so = stepOf(k);
+    if (!so) { delete st.tm[k]; continue; }
+    if (ms <= 0) { delete st.tm[k]; ring.push(k); fired = true; }
+    else if (!t.warned && ms <= 60000) { t.warned = true; say("1 minute left: " + so.s.t); }
+  }
+  if (fired) { save(); showAlarm(true); }
+  if (!anyRunning()) { clearInterval(tickT); tickT = null; sleepOk(); }
+  paintTimers();
+}
+function toggleTimer(k) {
+  unlock();
+  const so = stepOf(k); if (!so) return;
+  const t = st.tm[k], s = so.s;
+  if (!t) { st.tm[k] = {end: Date.now() + s.m * 60000, left: null, warned: s.m <= 1}; say(s.t + " timer started, " + s.m + " minutes"); awake(); }
+  else if (t.end != null) { t.left = left(t); t.end = null; say(s.t + " timer paused"); }
+  else { t.end = Date.now() + t.left; t.left = null; say(s.t + " timer running again"); awake(); }
+  save(); ensureTick(); paintTimers();
+}
+function cancelTimer(k) { const so = stepOf(k); if (st.tm[k]) { delete st.tm[k]; if (so) say(so.s.t + " timer stopped"); save(); paintTimers(); sleepOk(); } }
+
+let dockKey = "";
+function chip(k) {
+  const t = st.tm[k], run = t.end != null, s = stepOf(k).s, T = esc(s.t);
+  return '<div class="chip"><span><small>' + T + '</small><b data-time="' + k + '"' + (run ? "" : ' class="paused"') + ">" + mmss(left(t)) + "</b></span>" +
+    '<button data-act="tog" data-k="' + k + '" aria-label="' + (run ? "Pause " : "Resume ") + T + '">' + (run ? ICON.pause : ICON.play) + "</button>" +
+    '<button data-act="rst" data-k="' + k + '" aria-label="Stop ' + T + ' timer">' + ICON.stop + "</button></div>";
+}
+function paintTimers() {
+  document.querySelectorAll(".tbtn").forEach(b => {
+    const k = b.dataset.k, so = stepOf(k); if (!so) return;
+    const s = so.s, t = st.tm[k], r = b.nextElementSibling;
+    if (!t) { b.textContent = "Start " + s.m + " min timer"; b.classList.remove("run"); b.setAttribute("aria-label", "Start " + s.m + " minute timer for " + s.t); if (r && r.dataset.act === "rst") r.hidden = true; return; }
+    const ms = left(t), run = t.end != null;
+    b.textContent = (run ? "Pause " : "Resume ") + mmss(ms);
+    b.classList.toggle("run", run);
+    b.setAttribute("aria-label", (run ? "Pause" : "Resume") + " timer, " + words(ms) + " left");
+    if (r && r.dataset.act === "rst") r.hidden = false;
+  });
+  const ks = Object.keys(st.tm).filter(stepOf).sort();
+  const key = ks.map(k => k + (st.tm[k].end != null ? "r" : "p")).join();
+  if (key !== dockKey) {
+    const f = document.activeElement, fa = f && dock.contains(f) ? [f.dataset.act, f.dataset.k] : null;
+    dockKey = key; dock.innerHTML = ks.map(chip).join("");
+    dock.hidden = !ks.length; document.body.classList.toggle("has-dock", ks.length > 0);
+    if (fa) { const n = dock.querySelector('[data-act="' + fa[0] + '"][data-k="' + fa[1] + '"]'); if (n) n.focus(); }
+  } else dock.querySelectorAll("[data-time]").forEach(el => { const t = st.tm[el.dataset.time]; if (t) el.textContent = mmss(left(t)); });
+}
+
+/* ── sound, buzz and keeping the screen on ── */
+let audio = null, actx = null, beepT = null, stopT = null, unlocked = false, lock = null;
+function wav() {
+  const sr = 22050, len = Math.floor(sr * 2.2), d = new Float32Array(len), notes = [[1318.5, 0], [1568, .22], [2093, .44]];
+  for (const [f, o] of notes) { const s0 = Math.floor(o * sr); for (let k = s0; k < len; k++) { const t = (k - s0) / sr; d[k] += Math.sin(2 * Math.PI * f * t) * Math.exp(-4 * t) * .5 + Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-9 * t) * .12; } }
+  let mx = 0; for (let k = 0; k < len; k++) mx = Math.max(mx, Math.abs(d[k]));
+  const buf = new ArrayBuffer(44 + len * 2), dv = new DataView(buf), w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); dv.setUint32(4, 36 + len * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, len * 2, true);
+  for (let k = 0; k < len; k++) dv.setInt16(44 + k * 2, Math.round(d[k] / mx * .9 * 32767), true);
+  return URL.createObjectURL(new Blob([buf], {type: "audio/wav"}));
+}
+function unlock() {
+  if (unlocked) return; unlocked = true;
+  try { audio = new Audio(wav()); audio.loop = true; audio.muted = true; const p = audio.play(); if (p && p.then) p.then(() => { audio.pause(); audio.currentTime = 0; audio.muted = false; }).catch(() => { audio.muted = false; }); } catch (e) { audio = null; }
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { actx = new AC(); if (actx.resume) actx.resume().catch(() => {}); } } catch (e) { actx = null; }
+}
+function beep() {
+  if (!actx) return;
+  try {
+    if (actx.state !== "running" && actx.resume) actx.resume().catch(() => {});
+    const t0 = actx.currentTime;
+    [1318.5, 1568, 2093].forEach((f, k) => { const o = actx.createOscillator(), g = actx.createGain(), a = t0 + k * .22; o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, a); g.gain.exponentialRampToValueAtTime(.4, a + .02); g.gain.exponentialRampToValueAtTime(.0001, a + .9); o.connect(g); g.connect(actx.destination); o.start(a); o.stop(a + 1); });
+  } catch (e) {}
+}
+function startBeeps() { if (beepT) return; beep(); beepT = setInterval(beep, 2200); }
+function playSound() {
+  stopSound(); let ok = false;
+  if (audio) { try { audio.currentTime = 0; audio.muted = false; const p = audio.play(); ok = true; if (p && p.catch) p.catch(() => startBeeps()); } catch (e) {} }
+  if (!ok) startBeeps();
+  try { if (navigator.vibrate) navigator.vibrate([500, 250, 500, 250, 500]); } catch (e) {}
+  stopT = setTimeout(stopSound, 90000);
+}
+function stopSound() { if (audio) { try { audio.pause(); } catch (e) {} } clearInterval(beepT); beepT = null; clearTimeout(stopT); }
+async function awake() { try { if (!lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) {} }
+function sleepOk() { if (lock && !anyRunning() && !cook.open) { lock.release().catch(() => {}); lock = null; } }
+function openDlg(d) { if (d.open) return; try { d.showModal(); } catch (e) { d.setAttribute("open", ""); } }
+function closeDlg(d) { try { d.close(); } catch (e) { d.removeAttribute("open"); } }
+
+function showAlarm(sound) {
+  const names = ring.map(k => { const so = stepOf(k); return so ? so.s.t : ""; }).filter(Boolean);
+  if (!names.length) return;
+  $("aT").textContent = names.length > 1 ? "Timers done" : "Timer done";
+  $("aL").textContent = names.join(", ");
+  openDlg(alarm);
+  if (sound) playSound();
+  say((names.length > 1 ? "Timers done: " : "Timer done: ") + names.join(", "), true);
+}
+function stopAlarm() { stopSound(); ring = []; closeDlg(alarm); sleepOk(); }
+alarm.addEventListener("close", () => { stopSound(); ring = []; });
+
+/* ── Bubutchki ── */
+const hopG = catEl.querySelector(".hop");
+let faceT = null;
+function boop() {
+  catEl.dataset.face = "happy"; clearTimeout(faceT); faceT = setTimeout(() => { catEl.dataset.face = "open"; }, 1000);
+  if (reduce.matches || !hopG.animate) return;
+  hopG.animate([{transform: "translateY(0px) scale(1,1)"}, {transform: "translateY(0px) scale(1.1,.86)", offset: .2}, {transform: "translateY(-16px) scale(.94,1.08)", offset: .55}, {transform: "translateY(0px) scale(1.08,.9)", offset: .82}, {transform: "translateY(0px) scale(1,1)"}], {duration: 640, easing: "ease-out"});
+}
+catEl.addEventListener("click", boop);
+$("aCat").innerHTML = catEl.innerHTML;
+(function lights() {
+  const cols = ["#ff4d5e", "#f2c14e", "#bfe3ff", "#6fd08c"], pts = [];
+  const q = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2;
+  [[-10, 12, 90, 54, 180, 22], [180, 22, 270, 54, 370, 12]].forEach(([x0, y0, x1, y1, x2, y2]) => { [.18, .4, .62, .84].forEach(t => pts.push([q(x0, x1, x2, t), q(y0, y1, y2, t)])); });
+  $("bulbs").innerHTML = pts.map(([x, y], k) => { const c = cols[k % 4]; return '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')"><circle cx="0" cy="11" r="11" fill="' + c + '" opacity=".22"/><rect x="-3" y="0" width="6" height="5" rx="1" fill="#22362c"/><ellipse cx="0" cy="11" rx="5" ry="7" fill="' + c + '"/><ellipse cx="-1.6" cy="9" rx="1.4" ry="2.4" fill="#fff" opacity=".6"/></g>'; }).join("");
+})();
+
+/* ── installing ── */
+let deferred = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(navigator.userAgent);
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (current === "install") viewInstall(); });
+addEventListener("appinstalled", () => { deferred = null; say("Bubutchki's Kitchen is installed"); if (current === "install") viewInstall(); });
+
+/* ── header ── */
+function hero(o) {
+  $("hBack").hidden = !o.back;
+  $("hTitle").textContent = o.title;
+  $("hLede").textContent = o.lede;
+  $("hMeta").innerHTML = (o.meta || []).map(m => "<li" + (m.id ? ' id="' + m.id + '"' : "") + ">" + esc(m.t) + "</li>").join("");
+  $("hActs").innerHTML = o.acts || "";
+  document.title = o.doc;
+}
+const appBtn = () => standalone() ? "" : '<a class="btn gold" href="#install">Get the app</a>';
+
+/* ── views ── */
+let current = "", rc = null;
+function viewHome() {
+  current = "home"; rc = null;
+  hero({title: "Bubutchki's Kitchen", lede: "Christmas recipes with kitchen timers built in. Tap a recipe to start cooking.", acts: appBtn(), doc: "Bubutchki's Kitchen"});
+  view.innerHTML = '<div class="wrap"><h2>Recipes</h2><ul class="cards">' +
+    RECIPES.map(r => '<li><a class="card" href="#' + r.id + '">' + ICON.pumpkin + '<span><h3>' + esc(r.title) + "</h3><p>" + esc(r.lede) + "</p><small>" + esc(r.time) + ", serves " + r.base + "</small></span></a></li>").join("") +
+    "</ul>" + (standalone() ? "" :
+    '<div class="split"><div><h2>Get the app</h2><p>Install Bubutchki\'s Kitchen on your phone so it opens from the home screen and works without internet. Scan the code with your phone\'s camera, or open the install page here.</p><p><a class="btn red" href="#install">How to install</a></p></div>' +
+    '<div><div class="qrbox">' + qrSVG(installURL(), "QR code to get the app") + '</div><p class="qrcap">' + esc(installURL()) + "</p></div></div>") + "</div>";
+}
+function viewInstall() {
+  current = "install"; rc = null;
+  hero({back: true, title: "Get the app", lede: "Put Bubutchki's Kitchen on your home screen. It opens like an app and works without internet.", doc: "Get the app, Bubutchki's Kitchen"});
+  const iosBox = '<section class="' + (isIOS ? "mine" : "") + '"><h3>On iPhone or iPad</h3><ol><li>Open this page in Safari.</li><li>Tap the Share button, the square with an arrow pointing up.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Bubutchki appears on your home screen.</li></ol></section>';
+  const andBox = '<section class="' + (isAndroid ? "mine" : "") + '"><h3>On Android</h3>' +
+    (deferred ? '<p>Tap the button and confirm.</p><button class="btn red" data-act="install">Install the app</button>' :
+    '<ol><li>Open this page in Chrome.</li><li>Tap the menu, the three dots at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. Bubutchki appears on your home screen.</li></ol>') + "</section>";
+  view.innerHTML = '<div class="wrap">' + (standalone() ? '<p class="notice">You are already using the app.</p>' : "") +
+    '<h2>How to install</h2><div class="how">' + (isAndroid ? andBox + iosBox : iosBox + andBox) + "</div>" +
+    '<div class="split"><div><h2>Share the app</h2><p>Someone else can scan this code with their phone\'s camera to get to this page.</p><p><a class="btn" href="#">See the recipes</a></p></div>' +
+    '<div><div class="qrbox">' + qrSVG(installURL(), "QR code to get the app") + '</div><p class="qrcap">' + esc(installURL()) + "</p></div></div></div>";
+}
+function viewRecipe(r) {
+  current = r.id; rc = r;
+  const d = rs(r);
+  hero({back: true, title: r.title, lede: r.lede, meta: [{t: "Serves " + d.serv, id: "mServ"}, {t: r.time}, {t: r.oven}], acts: '<button class="btn gold" data-act="cook">Cook step by step</button>', doc: r.title + ", Bubutchki's Kitchen"});
+  view.innerHTML =
+    '<div class="main"><section class="ing" aria-labelledby="ingH"><div class="ph"><h2 id="ingH">Ingredients</h2>' +
+    '<div class="serv" role="group" aria-label="Servings"><button class="round" data-act="minus" aria-label="Fewer servings">−</button><output id="serv" aria-live="polite"></output><button class="round" data-act="plus" aria-label="More servings">+</button></div></div>' +
+    '<ul class="ilist" id="ingL"></ul><button class="link" data-act="clearIng">Untick all ingredients</button></section>' +
+    '<section aria-labelledby="stH"><div class="ph"><h2 id="stH">Steps</h2></div><ol class="slist" id="stepL"></ol></section></div>' +
+    '<div class="wrap split nin"><div><h2>Good to know</h2><ul>' + r.notes.map(n => "<li>" + fill(r, n) + "</li>").join("") +
+    "<li>You can run several timers at once. If your phone locks the screen, the alarm goes off as soon as you open the page again.</li></ul>" +
+    '<p><button class="link" data-act="startOver" id="startOver">Start over (clear ticks and finished steps)</button></p></div>' +
+    '<div><h2>Open on another phone</h2><p>Scan this code with the phone\'s camera to open this recipe.</p><div class="qrbox" style="margin-top:14px">' + qrSVG(recipeURL(r), "QR code for this recipe") + '</div><p class="qrcap">' + esc(recipeURL(r)) + "</p></div></div>";
+  paintRecipe();
+}
+const cur = r => { const d = rs(r); for (let i = 0; i < r.steps.length; i++) if (!d.done.includes(i)) return i; return -1; };
+function stepHTML(r, s, i) {
+  const d = rs(r), dn = d.done.includes(i), now = i === cur(r), k = r.id + ":" + i;
+  return '<li class="step' + (dn ? " done" : "") + (now ? " now" : "") + '"><span class="num" aria-hidden="true">' + (dn ? ICON.check : i + 1) + "</span>" +
+    '<h3><span class="sr">Step ' + (i + 1) + (dn ? ", done" : "") + (now ? ", up next" : "") + ": </span>" + esc(s.t) + "</h3><p>" + fill(r, s.x) + '</p><div class="srow">' +
+    (s.m ? '<button class="tbtn" data-act="tog" data-k="' + k + '"></button><button class="dbtn" data-act="rst" data-k="' + k + '" hidden>Reset timer</button>' : "") +
+    '<button class="dbtn" data-act="done" data-i="' + i + '" aria-pressed="' + dn + '">' + (dn ? "Done" : "Mark done") + "</button></div></li>";
+}
+function paintRecipe() {
+  if (!rc) return;
+  const d = rs(rc), f = d.serv / rc.base;
+  $("serv").textContent = d.serv + " servings";
+  const m = $("mServ"); if (m) m.textContent = "Serves " + d.serv;
+  $("ingL").innerHTML = rc.ing.map(g => { const v = g.q * f; return '<li><label><input type="checkbox" id="g-' + g.id + '" data-g="' + g.id + '"' + (d.got.includes(g.id) ? " checked" : "") + '><span><b class="amt">' + nice(v, g.u) + "</b> " + esc(ingName(g, v, false)) + "</span></label></li>"; }).join("");
+  $("stepL").innerHTML = rc.steps.map((s, i) => stepHTML(rc, s, i)).join("");
+  if (cook.open) paintCook(false);
+  paintTimers();
+}
+function refocus(act, i) { const n = view.querySelector('[data-act="' + act + '"][data-i="' + i + '"]'); if (n) n.focus(); }
+
+/* ── cook mode ── */
+let ci = 0;
+function paintCook(focus) {
+  if (!rc) return;
+  const s = rc.steps[ci], k = rc.id + ":" + ci;
+  $("cN").textContent = "Step " + (ci + 1) + " of " + rc.steps.length;
+  $("cB").innerHTML = '<h2 id="cT" tabindex="-1">' + esc(s.t) + "</h2><p>" + fill(rc, s.x) + "</p>" + (s.m ? '<div class="srow"><button class="tbtn" data-act="tog" data-k="' + k + '"></button><button class="dbtn" data-act="rst" data-k="' + k + '" hidden>Reset timer</button></div>' : "");
+  $("cBack").disabled = ci === 0;
+  $("cNext").textContent = ci === rc.steps.length - 1 ? "Done, finish" : "Done, next step";
+  paintTimers();
+  if (focus) { const h = $("cT"); if (h) h.focus(); }
+}
+cook.addEventListener("close", () => { sleepOk(); paintRecipe(); });
+
+/* ── routing ── */
+let first = true;
+function route() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  if (cook.open) closeDlg(cook);
+  const r = findRecipe(h);
+  if (r) viewRecipe(r); else if (h === "install") viewInstall(); else viewHome();
+  if (!first) { scrollTo(0, 0); $("hTitle").focus({preventScroll: true}); }
+  first = false;
+  paintTimers();
+}
+addEventListener("hashchange", route);
+
+/* ── events ── */
+let overT = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, k = b.dataset.k, i = +b.dataset.i;
+  if (a === "tog") toggleTimer(k);
+  else if (a === "rst") cancelTimer(k);
+  else if (a === "bigger" || a === "smaller") { st.fs = Math.min(SIZES.length - 1, Math.max(0, st.fs + (a === "bigger" ? 1 : -1))); setSize(); save(); }
+  else if (a === "install" && deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; viewInstall(); }); }
+  else if (a === "stop") stopAlarm();
+  if (!rc) return;
+  const d = rs(rc);
+  if (a === "done") {
+    const on = !d.done.includes(i);
+    d.done = on ? [...d.done, i] : d.done.filter(x => x !== i);
+    save(); paintRecipe(); refocus("done", i); if (on) boop();
+    say(on ? "Step " + (i + 1) + " done" : "Step " + (i + 1) + " not done");
+  }
+  else if (a === "plus" || a === "minus") { d.serv = Math.min(rc.max, Math.max(rc.min, d.serv + (a === "plus" ? rc.by : -rc.by))); save(); paintRecipe(); }
+  else if (a === "clearIng") { d.got = []; save(); paintRecipe(); say("All ingredients unticked"); }
+  else if (a === "startOver") {
+    const label = "Start over (clear ticks and finished steps)";
+    if (b.dataset.armed) { clearTimeout(overT); delete b.dataset.armed; b.textContent = label; d.got = []; d.done = []; save(); paintRecipe(); say("Cleared. Starting from step 1"); }
+    else { b.dataset.armed = "1"; b.textContent = "Tap again to clear everything"; overT = setTimeout(() => { delete b.dataset.armed; b.textContent = label; }, 4000); }
+  }
+  else if (a === "cook") { unlock(); const c = cur(rc); ci = c < 0 ? 0 : c; openDlg(cook); paintCook(true); awake(); }
+  else if (a === "close") closeDlg(cook);
+  else if (a === "back" && ci > 0) { ci--; paintCook(true); }
+  else if (a === "next") {
+    if (!d.done.includes(ci)) { d.done = [...d.done, ci]; save(); }
+    if (ci < rc.steps.length - 1) { ci++; paintCook(true); } else { closeDlg(cook); boop(); say("All steps done. Enjoy your dinner"); }
+  }
+});
+document.addEventListener("change", e => {
+  const g = e.target.dataset && e.target.dataset.g; if (!g || !rc) return;
+  const d = rs(rc);
+  d.got = e.target.checked ? [...new Set([...d.got, g])] : d.got.filter(x => x !== g); save();
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { if (anyRunning() || cook.open) awake(); tick(); } });
+function setSize() { document.documentElement.style.setProperty("--fs", SIZES[st.fs]); }
+
+/* ── start ── */
+setSize();
+for (const k of Object.keys(st.tm)) {
+  const t = st.tm[k];
+  if (!stepOf(k)) { delete st.tm[k]; continue; }
+  if (t.end != null && t.end <= Date.now()) { delete st.tm[k]; if (Date.now() - t.end < 15 * 60000) ring.push(k); }
+}
+save(); route(); ensureTick();
+if (ring.length) showAlarm(false);
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
