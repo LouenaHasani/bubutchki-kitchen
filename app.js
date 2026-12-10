@@ -14,7 +14,8 @@ const ICON = {
   play: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.2 L19 12 L8 18.8 Z" fill="currentColor"/></svg>',
   stop: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
   check: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  pumpkin: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-width="3.5"><ellipse cx="-22" cy="-30" rx="24" ry="29" fill="#E8792B"/><ellipse cx="22" cy="-30" rx="24" ry="29" fill="#C95A17"/><ellipse cx="0" cy="-31" rx="24" ry="31" fill="#F08A35"/><path d="M-34 -46 Q-40 -30 -35 -14" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-3 -60 Q-4 -72 4 -78 L9 -74 Q3 -69 4 -60 Z" fill="#7A5A2A" stroke-width="3" stroke-linejoin="round"/><path d="M4 -66 Q16 -77 25 -68 Q16 -61 6 -64 Z" fill="#3F7D3A" stroke-width="2.5" stroke-linejoin="round"/></g></svg>'
+  pumpkin: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-width="3.5"><ellipse cx="-22" cy="-30" rx="24" ry="29" fill="#E8792B"/><ellipse cx="22" cy="-30" rx="24" ry="29" fill="#C95A17"/><ellipse cx="0" cy="-31" rx="24" ry="31" fill="#F08A35"/><path d="M-34 -46 Q-40 -30 -35 -14" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-3 -60 Q-4 -72 4 -78 L9 -74 Q3 -69 4 -60 Z" fill="#7A5A2A" stroke-width="3" stroke-linejoin="round"/><path d="M4 -66 Q16 -77 25 -68 Q16 -61 6 -64 Z" fill="#3F7D3A" stroke-width="2.5" stroke-linejoin="round"/></g></svg>',
+  pot: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-12 -66 Q-18 -71 -12 -77"/><path d="M12 -66 Q6 -71 12 -77"/></g><g stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round"><path d="M-34 -36 H-41 Q-46 -36 -46 -31 V-28 Q-46 -23 -41 -23 H-34 M34 -36 H41 Q46 -36 46 -31 V-28 Q46 -23 41 -23 H34" fill="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="#C42A40"/><path d="M14 -40 H31 V-18 Q31 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#9E1B2E" stroke="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="none"/><path d="M-38 -45 Q-34 -58 0 -60 Q34 -58 38 -45 Z" fill="#D93A50"/><rect x="-41" y="-47" width="82" height="7" rx="3.5" fill="#A8152B"/><path d="M-7 -59 Q-7 -67 0 -67 Q7 -67 7 -59 Z" fill="#2E2A28"/></g><g fill="none" stroke="#FF8A95" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M-24 -52 Q-14 -56 -3 -57"/><path d="M-26 -34 Q-28 -20 -22 -9"/></g></svg>'
 };
 
 /* ── saved state: text size, timers, and per recipe servings and ticks ── */
@@ -224,7 +225,7 @@ function viewHome() {
   current = "home"; rc = null;
   hero({title: "Bubutchki's Kitchen", lede: "Christmas recipes with kitchen timers built in. Tap a recipe to start cooking.", acts: appBtn(), doc: "Bubutchki's Kitchen"});
   view.innerHTML = '<div class="wrap"><h2>Recipes</h2><ul class="cards">' +
-    RECIPES.map(r => '<li><a class="card" href="#' + r.id + '">' + ICON.pumpkin + '<span><h3>' + esc(r.title) + "</h3><p>" + esc(r.lede) + "</p><small>" + esc(r.time) + ", serves " + r.base + "</small></span></a></li>").join("") +
+    RECIPES.map(r => '<li><a class="card" href="#' + r.id + '">' + (ICON[r.icon] || ICON.pumpkin) + '<span><h3>' + esc(r.title) + "</h3><p>" + esc(r.lede) + "</p><small>" + esc(r.time) + ", serves " + r.base + "</small></span></a></li>").join("") +
     "</ul>" + (standalone() ? "" :
     '<div class="split"><div><h2>Get the app</h2><p>Install Bubutchki\'s Kitchen on your phone so it opens from the home screen and works without internet. Scan the code with your phone\'s camera, or open the install page here.</p><p><a class="btn red" href="#install">How to install</a></p></div>' +
     '<div><div class="qrbox">' + qrSVG(installURL(), "QR code to get the app") + '</div><p class="qrcap">' + esc(installURL()) + "</p></div></div>") + "</div>";
@@ -244,7 +245,7 @@ function viewInstall() {
 function viewRecipe(r) {
   current = r.id; rc = r;
   const d = rs(r);
-  hero({back: true, title: r.title, lede: r.lede, meta: [{t: "Serves " + d.serv, id: "mServ"}, {t: r.time}, {t: r.oven}], acts: '<button class="btn gold" data-act="cook">Cook step by step</button>', doc: r.title + ", Bubutchki's Kitchen"});
+  hero({back: true, title: r.title, lede: r.lede, meta: [{t: "Serves " + d.serv, id: "mServ"}, {t: r.time}, r.oven && {t: r.oven}, r.kit && {t: r.kit}].filter(Boolean), acts: '<button class="btn gold" data-act="cook">Cook step by step</button>', doc: r.title + ", Bubutchki's Kitchen"});
   view.innerHTML =
     '<div class="main"><section class="ing" aria-labelledby="ingH"><div class="ph"><h2 id="ingH">Ingredients</h2>' +
     '<div class="serv" role="group" aria-label="Servings"><button class="round" data-act="minus" aria-label="Fewer servings">−</button><output id="serv" aria-live="polite"></output><button class="round" data-act="plus" aria-label="More servings">+</button></div></div>' +
@@ -267,7 +268,7 @@ function stepHTML(r, s, i) {
 function paintRecipe() {
   if (!rc) return;
   const d = rs(rc), f = d.serv / rc.base;
-  $("serv").textContent = d.serv + " servings";
+  $("serv").textContent = d.serv + (d.serv === 1 ? " serving" : " servings");
   const m = $("mServ"); if (m) m.textContent = "Serves " + d.serv;
   $("ingL").innerHTML = rc.ing.map(g => { const v = g.q * f; return '<li><label><input type="checkbox" id="g-' + g.id + '" data-g="' + g.id + '"' + (d.got.includes(g.id) ? " checked" : "") + '><span><b class="amt">' + nice(v, g.u) + "</b> " + esc(ingName(g, v, false)) + "</span></label></li>"; }).join("");
   $("stepL").innerHTML = rc.steps.map((s, i) => stepHTML(rc, s, i)).join("");
