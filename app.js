@@ -224,21 +224,9 @@ function purrSound(seconds) {
     s.connect(f); f.connect(g); g.connect(pout); s.start(c.currentTime);
   } catch (e) {}
 }
-/* Android phones buzz along. iPhones don't let websites vibrate, but Safari gives a light tap when a switch is flipped. */
+/* Android phones buzz along with the purr. */
 const touch = matchMedia("(pointer: coarse)").matches, PURR = [18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18];
-function switchTap() {
-  try {
-    const label = document.createElement("label"), input = document.createElement("input");
-    label.setAttribute("aria-hidden", "true"); label.style.display = "none";
-    input.type = "checkbox"; input.setAttribute("switch", "");
-    label.appendChild(input); document.head.appendChild(label); label.click(); label.remove();
-  } catch (e) {}
-}
-function purrBuzz() {
-  if (!touch) return;
-  if (navigator.vibrate) { try { navigator.vibrate(PURR); } catch (e) {} return; }
-  for (let i = 0, at = 0; i < 6; i += 2) { setTimeout(switchTap, at); at += PURR[i] + PURR[i + 1]; }
-}
+function purrBuzz() { if (touch && navigator.vibrate) { try { navigator.vibrate(PURR); } catch (e) {} } }
 const purring = () => st.purr !== false;
 function purr(seconds = 1.3) { if (purring()) { purrSound(seconds); purrBuzz(); } }
 function pet() { boop(); purr(); }
@@ -246,8 +234,46 @@ catEl.addEventListener("click", pet);
 catEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } });
 const purrBtn = $("purr");
 function showPurr() { purrBtn.setAttribute("aria-pressed", purring() ? "true" : "false"); purrBtn.title = purring() ? "Purring on" : "Purring off"; }
-purrBtn.addEventListener("click", () => { st.purr = !purring(); save(); showPurr(); purr(.9); say(purring() ? "Purring on" : "Purring off"); });
+purrBtn.addEventListener("click", e => {
+  st.purr = !purring(); save(); showPurr(); purr(.9); say(purring() ? "Purring on" : "Purring off");
+  if (!purring()) e.preventDefault();
+});
 showPurr();
+
+/* iPhones don't let websites vibrate. What still works is the gentle tap iOS gives when a switch is flipped, but only when a
+   finger really flips it. So on iPhones a see-through label sits over the cat, the paw button and the cook mode's last
+   "Done" button, and passes the finger's tap on to a hidden switch. Cancelling the click (preventDefault) skips the tap,
+   so it only comes when there's a purr: petting him, turning purring back on, and finishing a recipe. */
+const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function tapper(host, cls) {
+  const label = document.createElement("label"), sw = document.createElement("input");
+  label.className = "tap" + (cls ? " " + cls : ""); label.setAttribute("aria-hidden", "true");
+  sw.type = "checkbox"; sw.setAttribute("switch", ""); sw.tabIndex = -1;
+  sw.addEventListener("click", e => e.stopPropagation());
+  label.appendChild(sw);
+  if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  host.appendChild(label);
+  return label;
+}
+if (apple) {
+  const box = sceneEl && sceneEl.parentNode;
+  if (box) {
+    const pad = tapper(box);
+    // the scene is drawn 360 by 210, scaled to fit and sat on the bottom edge; the cat is the 135 by 150 box at 112, 34 in it
+    const place = () => {
+      const a = box.getBoundingClientRect(), r = sceneEl.getBoundingClientRect(), s = Math.min(r.width / 360, r.height / 210);
+      if (!s) return;
+      const ox = r.left - a.left + (r.width - 360 * s) / 2, oy = r.top - a.top + r.height - 210 * s;
+      Object.assign(pad.style, {left: ox + 112 * s + "px", top: oy + 34 * s + "px", width: 135 * s + "px", height: 150 * s + "px"});
+    };
+    place(); addEventListener("resize", place);
+    if (typeof ResizeObserver === "function") new ResizeObserver(place).observe(box);
+    pad.addEventListener("click", e => { if (!purring()) e.preventDefault(); pet(); });
+  }
+  tapper(purrBtn, "fill");
+  tapper($("cNext"), "fill");
+}
+$("cNext").addEventListener("click", e => { if (!(rc && purring() && ci >= rc.steps.length - 1)) e.preventDefault(); });
 (function lights() {
   const cols = ["#ff4d5e", "#f2c14e", "#bfe3ff", "#6fd08c"], pts = [];
   const q = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2;
@@ -340,7 +366,7 @@ function paintCook(focus) {
   $("cN").textContent = "Step " + (ci + 1) + " of " + rc.steps.length;
   $("cB").innerHTML = '<h2 id="cT" tabindex="-1">' + esc(s.t) + "</h2><p>" + fill(rc, s.x) + "</p>" + (s.m ? '<div class="srow"><button class="tbtn" data-act="tog" data-k="' + k + '"></button><button class="dbtn" data-act="rst" data-k="' + k + '" hidden>Reset timer</button></div>' : "");
   $("cBack").disabled = ci === 0;
-  $("cNext").textContent = ci === rc.steps.length - 1 ? "Done, finish" : "Done, next step";
+  $("cNextT").textContent = ci === rc.steps.length - 1 ? "Done, finish" : "Done, next step";
   paintTimers();
   if (focus) { const h = $("cT"); if (h) h.focus(); }
 }

@@ -165,3 +165,9 @@ dialog::backdrop{background:rgba(4,18,12,.72)}
 .scene.kneading .dr{animation:dent .5s ease-in-out .25s 4}
 @keyframes knead{0%,100%{transform:translateY(0)}45%{transform:translateY(-4.5px) scaleY(1.06)}}
 @keyframes dent{0%,100%{opacity:.6}45%{opacity:0}}
+
+/* iPhones: a see-through label over the cat and a few buttons passes the finger's tap to a hidden switch, for its gentle tap */
+.scene-box{position:relative}
+.tap{position:absolute;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.tap.fill{inset:0;border-radius:inherit}
+.tap input{position:absolute;width:1px;height:1px;margin:0;visibility:hidden}

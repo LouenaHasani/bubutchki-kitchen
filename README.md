@@ -9,7 +9,7 @@ It works in any browser and can be installed to the home screen like an app. It 
 
 Every recipe page shows its own QR code at the bottom, so new recipes get a code automatically.
 
-Bubutchki sits on a red cushion and kneads it now and then (not on phones set to reduce motion). Tap him and he jumps and purrs, and he purrs again when a recipe is finished in cook mode. Android phones buzz along with the purr; on iPhones it's a light tap, and only in Safari. The paw button in the top corner turns the purring and its buzz off, and the phone remembers the choice. Timer alarms always ring.
+Bubutchki sits on a red cushion and kneads it now and then (not on phones set to reduce motion). Tap him and he jumps and purrs, and he purrs again when a recipe is finished in cook mode. Android phones buzz along with the purr. iPhones don't let websites vibrate, so there you feel one gentle tap under your finger instead, the one iOS gives when you flip a switch (iOS 18 or newer): a see-through label over the cat, the paw button and the last "Done" in cook mode passes your tap to a hidden switch. The paw button in the top corner turns the purring, the buzz and the tap off, and the phone remembers the choice. Timer alarms always ring.
 
 ## Adding a recipe
 
