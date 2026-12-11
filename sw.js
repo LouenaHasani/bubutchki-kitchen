@@ -1,6 +1,6 @@
 /* Keeps Bubutchki's Kitchen working without internet.
    Change VERSION whenever you change a file, so phones pick up the new version. */
-const VERSION = "bk-2026-12-10-1";
+const VERSION = "bk-2026-12-11-1";
 const FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./recipes.js", "./qr.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png",

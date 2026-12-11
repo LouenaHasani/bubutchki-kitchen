@@ -184,15 +184,70 @@ function stopAlarm() { stopSound(); ring = []; closeDlg(alarm); sleepOk(); }
 alarm.addEventListener("close", () => { stopSound(); ring = []; });
 
 /* ── Bubutchki ── */
-const hopG = catEl.querySelector(".hop");
-let faceT = null;
+const hopG = catEl.querySelector(".hop"), sceneEl = document.querySelector(".scene");
+let faceT = null, kneading = false;
 function boop() {
-  catEl.dataset.face = "happy"; clearTimeout(faceT); faceT = setTimeout(() => { catEl.dataset.face = "open"; }, 1000);
+  catEl.dataset.face = "happy"; clearTimeout(faceT); faceT = setTimeout(() => { if (!kneading) catEl.dataset.face = "open"; }, 1000);
   if (reduce.matches || !hopG.animate) return;
   hopG.animate([{transform: "translateY(0px) scale(1,1)"}, {transform: "translateY(0px) scale(1.1,.86)", offset: .2}, {transform: "translateY(-16px) scale(.94,1.08)", offset: .55}, {transform: "translateY(0px) scale(1.08,.9)", offset: .82}, {transform: "translateY(0px) scale(1,1)"}], {duration: 640, easing: "ease-out"});
 }
-catEl.addEventListener("click", boop);
 $("aCat").innerHTML = catEl.innerHTML;
+
+/* now and then he kneads his cushion with his eyes shut, like cats do. Not for people who turned off motion on their device. */
+function kneadLater() { clearTimeout(kneadLater.t); kneadLater.t = setTimeout(knead, 9000 + Math.random() * 14000); }
+function knead() {
+  if (!sceneEl || document.hidden || reduce.matches || kneading) return kneadLater();
+  kneading = true; sceneEl.classList.add("kneading"); catEl.dataset.face = "happy";
+  setTimeout(() => { sceneEl.classList.remove("kneading"); kneading = false; catEl.dataset.face = "open"; kneadLater(); }, 2300);
+}
+kneadLater();
+
+/* he purrs when you pet him and when a recipe is finished. The paw button in the corner turns the purring off,
+   along with its little buzz on phones. Timer alarms always ring. The purr is made here, so there's no sound file:
+   soft rumbling noise that pulses about 25 times a second, in two breaths. */
+let pctx = null, pout = null;
+function purrSound(seconds) {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try {
+    if (!pctx) { pctx = new AC(); pout = pctx.createGain(); pout.gain.value = .55; pout.connect(pctx.destination); }
+    if (pctx.state === "suspended") pctx.resume();
+    const c = pctx, n = Math.ceil(c.sampleRate * seconds), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), half = seconds / 2;
+    let lp = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / c.sampleRate, breath = t < half ? t / half : (t - half) / half;
+      const pulse = Math.pow(.5 + .5 * Math.sin(2 * Math.PI * (t < half ? 24 : 27) * t), 3);
+      lp += .08 * ((Math.random() * 2 - 1) - lp);
+      d[i] = lp * pulse * Math.sin(Math.PI * breath) * 2.2;
+    }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = b; f.type = "bandpass"; f.frequency.value = 420; f.Q.value = .6; g.gain.value = .9;
+    s.connect(f); f.connect(g); g.connect(pout); s.start(c.currentTime);
+  } catch (e) {}
+}
+/* Android phones buzz along. iPhones don't let websites vibrate, but Safari gives a light tap when a switch is flipped. */
+const touch = matchMedia("(pointer: coarse)").matches, PURR = [18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18, 26, 18];
+function switchTap() {
+  try {
+    const label = document.createElement("label"), input = document.createElement("input");
+    label.setAttribute("aria-hidden", "true"); label.style.display = "none";
+    input.type = "checkbox"; input.setAttribute("switch", "");
+    label.appendChild(input); document.head.appendChild(label); label.click(); label.remove();
+  } catch (e) {}
+}
+function purrBuzz() {
+  if (!touch) return;
+  if (navigator.vibrate) { try { navigator.vibrate(PURR); } catch (e) {} return; }
+  for (let i = 0, at = 0; i < 6; i += 2) { setTimeout(switchTap, at); at += PURR[i] + PURR[i + 1]; }
+}
+const purring = () => st.purr !== false;
+function purr(seconds = 1.3) { if (purring()) { purrSound(seconds); purrBuzz(); } }
+function pet() { boop(); purr(); }
+catEl.addEventListener("click", pet);
+catEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } });
+const purrBtn = $("purr");
+function showPurr() { purrBtn.setAttribute("aria-pressed", purring() ? "true" : "false"); purrBtn.title = purring() ? "Purring on" : "Purring off"; }
+purrBtn.addEventListener("click", () => { st.purr = !purring(); save(); showPurr(); purr(.9); say(purring() ? "Purring on" : "Purring off"); });
+showPurr();
 (function lights() {
   const cols = ["#ff4d5e", "#f2c14e", "#bfe3ff", "#6fd08c"], pts = [];
   const q = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2;
@@ -334,7 +389,7 @@ document.addEventListener("click", e => {
   else if (a === "back" && ci > 0) { ci--; paintCook(true); }
   else if (a === "next") {
     if (!d.done.includes(ci)) { d.done = [...d.done, ci]; save(); }
-    if (ci < rc.steps.length - 1) { ci++; paintCook(true); } else { closeDlg(cook); boop(); say("All steps done. Enjoy your dinner"); }
+    if (ci < rc.steps.length - 1) { ci++; paintCook(true); } else { closeDlg(cook); boop(); purr(); say("All steps done. Enjoy your dinner"); }
   }
 });
 document.addEventListener("change", e => {

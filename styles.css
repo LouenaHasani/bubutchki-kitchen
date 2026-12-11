@@ -146,3 +146,22 @@ dialog::backdrop{background:rgba(4,18,12,.72)}
 .acat{width:150px;height:166px;margin:0 auto;display:block}
 .acat .hop{animation:jump .9s ease-in-out infinite}
 @keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.1,.88)}50%{transform:translateY(-16px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.08,.9)}}
+
+/* the paw button in the corner turns Bubutchki's purring on and off; timer alarms always ring */
+.hero{position:relative}
+.purr{position:absolute;z-index:2;top:max(10px,calc(env(safe-area-inset-top,0px) + 6px));right:max(10px,env(safe-area-inset-right,0px));width:48px;height:48px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.2);color:#fff;display:grid;place-items:center;cursor:pointer}
+.purr svg{width:24px;height:24px}
+.purr .slash{display:none}.purr[aria-pressed=false] .slash{display:inline}.purr[aria-pressed=false]{opacity:.75}
+.purr:hover{border-color:#fff}
+.cat:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:719px){.htext{padding-right:52px}}
+
+/* now and then Bubutchki kneads his cushion: his front paws push down in turn, eyes shut, and the cushion dents */
+.paw{transform-box:fill-box;transform-origin:50% 100%}
+.dent{opacity:0}
+.scene.kneading .pl{animation:knead .5s ease-in-out 4}
+.scene.kneading .pr{animation:knead .5s ease-in-out .25s 4}
+.scene.kneading .dl{animation:dent .5s ease-in-out 4}
+.scene.kneading .dr{animation:dent .5s ease-in-out .25s 4}
+@keyframes knead{0%,100%{transform:translateY(0)}45%{transform:translateY(-4.5px) scaleY(1.06)}}
+@keyframes dent{0%,100%{opacity:.6}45%{opacity:0}}

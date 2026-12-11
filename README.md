@@ -9,6 +9,8 @@ It works in any browser and can be installed to the home screen like an app. It 
 
 Every recipe page shows its own QR code at the bottom, so new recipes get a code automatically.
 
+Bubutchki sits on a red cushion and kneads it now and then (not on phones set to reduce motion). Tap him and he jumps and purrs, and he purrs again when a recipe is finished in cook mode. Android phones buzz along with the purr; on iPhones it's a light tap, and only in Safari. The paw button in the top corner turns the purring and its buzz off, and the phone remembers the choice. Timer alarms always ring.
+
 ## Adding a recipe
 
 1. Open `recipes.js` and copy a recipe block. Give it a new `id` (lowercase letters and hyphens). The recipe's address is the site address plus `#` and that id. `oven` and `kit` are optional and show under the title; `icon` picks the card picture (`pumpkin` or `pot`).
