@@ -6,6 +6,9 @@ It works in any browser and can be installed to the home screen like an app. It 
 - App and install page: `https://louenahasani.github.io/bubutchki-kitchen/#install`
 - Stuffed pumpkin: `https://louenahasani.github.io/bubutchki-kitchen/#stuffed-pumpkin`
 - Fusilli with crispy mushrooms, chestnuts and sage butter (cast iron pot, about 15 minutes): `https://louenahasani.github.io/bubutchki-kitchen/#mushroom-chestnut-fusilli`
+- Crispy dumplings with cabbage and smoked tofu (stainless steel pan): `https://louenahasani.github.io/bubutchki-kitchen/#crispy-dumplings`
+- Mushroom bourguignon (large cast iron pot): `https://louenahasani.github.io/bubutchki-kitchen/#mushroom-bourguignon`
+- Blistered cherry tomato pasta with lemon ricotta (small cast iron pan): `https://louenahasani.github.io/bubutchki-kitchen/#cherry-tomato-pasta`
 
 Every recipe page shows its own QR code at the bottom, so new recipes get a code automatically.
 
@@ -13,7 +16,7 @@ Bubutchki sits on a red cushion and kneads it now and then (not on phones set to
 
 ## Adding a recipe
 
-1. Open `recipes.js` and copy a recipe block. Give it a new `id` (lowercase letters and hyphens). The recipe's address is the site address plus `#` and that id. `oven` and `kit` are optional and show under the title; `icon` picks the card picture (`pumpkin` or `pot`).
+1. Open `recipes.js` and copy a recipe block. Give it a new `id` (lowercase letters and hyphens). The recipe's address is the site address plus `#` and that id. `oven` and `kit` are optional and show under the title; `icon` picks the card picture (`pumpkin`, `pot`, `dumplings`, `stew` or `tomatoes`). A line like `{h: "For the dip"}` in the ingredients starts a new group under that heading, an ingredient without `q` and `u` is listed without an amount, and `makes: [24, "dumplings"]` adds the count to the servings.
 2. In `sw.js`, change `VERSION` so phones load the new version.
 
 Everything is plain HTML, CSS and JavaScript with no build step. Saved ticks, servings and timers stay on each phone only.

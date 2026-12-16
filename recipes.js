@@ -5,8 +5,12 @@
      {n:2 tbsp}        an amount that scales with the servings
      {x:one|several}   first text at the base servings, second text above it
    A step with m: 25 gets a 25 minute timer.
+   In ingredient names, {n:...} and {x:...} work too. An ingredient without q and u
+   (like "salt and black pepper") is listed without an amount.
+   {h: "For the dip"} in the ingredients starts a new group under that heading.
    Optional: oven and kit are shown under the title when given,
-   and icon picks the picture on the recipe card ("pumpkin" or "pot"). */
+   makes: [24, "dumplings"] adds "about 24 dumplings" to the servings,
+   and icon picks the picture on the recipe card ("pumpkin", "pot", "dumplings", "stew" or "tomatoes"). */
 window.RECIPES = [
   {
     id: "stuffed-pumpkin",
@@ -91,6 +95,143 @@ window.RECIPES = [
       "No Marsala: dry white wine or dry sherry work too. Without alcohol, use the same amount of pasta water and a little more lemon.",
       "Let the pot cool a little before you wash it. Cold water in a very hot cast iron pot can crack the enamel.",
       "Good with a sharp green salad on the side and a glass of an earthy red, such as a Xinomavro."
+    ]
+  },
+  {
+    id: "crispy-dumplings",
+    icon: "dumplings",
+    title: "Crispy dumplings with cabbage and smoked tofu",
+    lede: "Pan-fried dumplings with golden, crunchy bottoms and soft steamed tops, with a soy and vinegar dip and a spicy gochujang dip.",
+    time: "About 1 hour 15 minutes",
+    kit: "Stainless steel pan",
+    makes: [24, "dumplings"],
+    base: 2, min: 2, max: 6, by: 2,
+    ing: [
+      {h: "For the dumplings"},
+      {id: "wrappers", q: 24, u: "", n: "round dumpling wrapper (gyoza wrapper, from the freezer at an Asian supermarket), thawed", np: "round dumpling wrappers (gyoza wrappers, from the freezer at an Asian supermarket), thawed", k: "dumpling wrapper", kp: "dumpling wrappers"},
+      {id: "cabbage", q: 250, u: "g", n: "Chinese cabbage (Chinakohl){x:, about a quarter of a head|}", k: "Chinese cabbage"},
+      {id: "salt", q: 0.5, u: "tsp", n: "salt", k: "salt"},
+      {id: "tofu", q: 150, u: "g", n: "smoked tofu (Räuchertofu)", k: "smoked tofu"},
+      {id: "carrot", q: 1, u: "", n: "small carrot", np: "small carrots", k: "carrot", kp: "carrots"},
+      {id: "onions", q: 3, u: "", n: "spring onion", np: "spring onions", k: "spring onion", kp: "spring onions"},
+      {id: "ginger", q: 3, u: "cm", n: "piece of ginger", k: "ginger"},
+      {id: "garlic", q: 1, u: "", n: "garlic clove", np: "garlic cloves", k: "garlic clove", kp: "garlic cloves"},
+      {id: "soy", q: 1, u: "tbsp", n: "soy sauce", k: "soy sauce"},
+      {id: "sesame", q: 1, u: "tsp", n: "toasted sesame oil", k: "sesame oil"},
+      {id: "cornflour", q: 1, u: "tsp", n: "cornflour (Speisestärke)", k: "cornflour"},
+      {id: "oil", q: 2, u: "tbsp", n: "rapeseed or sunflower oil, for frying", k: "oil"},
+      {h: "For the soy and vinegar dip"},
+      {id: "dsoy", q: 2, u: "tbsp", n: "soy sauce", k: "soy sauce"},
+      {id: "dvinegar", q: 2, u: "tbsp", n: "rice vinegar or black vinegar", k: "vinegar"},
+      {id: "chilioil", q: 1, u: "tsp", n: "chili oil", k: "chili oil"},
+      {h: "For the spicy gochujang dip"},
+      {id: "gochujang", q: 1, u: "tbsp", n: "gochujang (Korean chili paste)", k: "gochujang"},
+      {id: "gsoy", q: 1, u: "tbsp", n: "soy sauce", k: "soy sauce"},
+      {id: "gvinegar", q: 1, u: "tbsp", n: "rice vinegar", k: "rice vinegar"},
+      {id: "honey", q: 1, u: "tsp", n: "honey or sugar", k: "honey"},
+      {id: "gsesame", q: 1, u: "tsp", n: "toasted sesame oil", k: "sesame oil"},
+      {id: "ggarlic", q: 1, u: "", n: "small garlic clove", np: "small garlic cloves", k: "garlic clove", kp: "garlic cloves"},
+      {id: "flakes", q: 0.5, u: "tsp", n: "chili flakes", k: "chili flakes"},
+      {id: "seeds", q: 1, u: "tsp", n: "toasted sesame seeds", k: "sesame seeds"}
+    ],
+    steps: [
+      {t: "Salt the cabbage", m: 15, x: "Chop the cabbage very finely, toss it with the salt and leave it."},
+      {t: "Make the dips", x: "While the cabbage sits, stir each dip together in its own small bowl, with the garlic for the spicy one grated. Make one dip or both."},
+      {t: "Prepare the rest", x: "Crumble the tofu finely. Grate the carrot, ginger and garlic, and slice the spring onions thinly."},
+      {t: "Squeeze the cabbage", x: "Wring it out hard in a clean tea towel so the filling doesn't go soggy."},
+      {t: "Mix the filling", x: "Mix the cabbage with the tofu, carrot, spring onions, ginger, garlic, soy sauce, sesame oil and cornflour. Taste it, and add a little more soy sauce if it needs it."},
+      {t: "Fold", x: "Put a heaped teaspoon of filling on a wrapper and wet the edge with water. Fold it into a half moon and press it firmly shut. Set the dumplings on a floured plate, not touching."},
+      {t: "Heat the pan", m: 2, x: "Heat the dry pan over medium-high heat until a drop of water rolls around like a ball. Then add 1 tbsp oil."},
+      {t: "Fry", m: 3, x: "Add 12 dumplings, flat side down, and don't move them until the bottoms are golden."},
+      {t: "Steam", m: 5, x: "Pour in 80 ml water, put the lid on straight away and turn the heat down to medium."},
+      {t: "Crisp again", m: 2, x: "Take the lid off and let the bottoms crisp up. Once they're crisp they let go of the pan by themselves, so wait rather than scrape."},
+      {t: "Second batch", x: "{x:Wipe the pan, heat it again with the rest of the oil and cook the other 12 the same way. You can eat the first batch while the second one cooks.|Wipe the pan, heat it again with 1 tbsp oil and cook the next 12 the same way. Keep going until all the dumplings are cooked. You can eat each batch while the next one cooks.}"}
+    ],
+    notes: [
+      "Stainless steel only sticks when the pan is too cold or the dumplings are moved too soon.",
+      "For a lacy crust that joins the dumplings together, stir 1 tsp flour into the steaming water.",
+      "Uncooked dumplings freeze well. Freeze them on a tray first, then bag them. Cook them from frozen and steam them 2 minutes longer.",
+      "The spicy dip gets hotter with more chili flakes. A teaspoon of water loosens it if it's too thick."
+    ]
+  },
+  {
+    id: "mushroom-bourguignon",
+    icon: "stew",
+    title: "Mushroom bourguignon",
+    lede: "A rich red wine stew of well-browned mushrooms, carrots and shallots.",
+    time: "About 1 hour 15 minutes",
+    kit: "Large cast iron pot",
+    base: 2, min: 1, max: 4, by: 1,
+    ing: [
+      {id: "mushrooms", q: 500, u: "g", n: "brown mushrooms, or a mix with oyster mushrooms", k: "mushrooms"},
+      {id: "shallots", q: 6, u: "", n: "small shallot", np: "small shallots", k: "shallot", kp: "shallots"},
+      {id: "carrots", q: 2, u: "", n: "carrot (about {n:200 g})", np: "carrots (about {n:200 g})", k: "carrot", kp: "carrots"},
+      {id: "garlic", q: 2, u: "", n: "garlic clove", np: "garlic cloves", k: "garlic clove", kp: "garlic cloves"},
+      {id: "oil", q: 2, u: "tbsp", n: "olive oil", k: "olive oil"},
+      {id: "butter", q: 15, u: "g", n: "butter", k: "butter"},
+      {id: "paste", q: 1, u: "tbsp", n: "tomato paste", k: "tomato paste"},
+      {id: "flour", q: 1, u: "tbsp", n: "flour", k: "flour"},
+      {id: "wine", q: 250, u: "ml", n: "dry red wine, such as Pinot Noir", k: "red wine"},
+      {id: "stock", q: 250, u: "ml", n: "vegetable stock", k: "vegetable stock"},
+      {id: "soy", q: 1, u: "tbsp", n: "soy sauce", k: "soy sauce"},
+      {id: "thyme", q: 3, u: "", n: "sprig thyme", np: "sprigs thyme", k: "thyme sprig", kp: "thyme sprigs"},
+      {id: "bay", q: 1, u: "", n: "bay leaf", np: "bay leaves", k: "bay leaf", kp: "bay leaves"},
+      {id: "season", n: "salt and black pepper", k: "salt and pepper"},
+      {id: "parsley", n: "a small handful of parsley", k: "parsley"},
+      {id: "serve", n: "crusty bread or mashed potatoes, to serve", k: "bread or mashed potatoes"}
+    ],
+    steps: [
+      {t: "Prepare", x: "Cut the mushrooms so they're all about the same size. Peel and halve the shallots, cut the carrots into thick slices and slice the garlic."},
+      {t: "Heat the pot", m: 4, x: "Heat it over medium-high heat with {n:1 tbsp} oil. Cast iron needs the full time to heat up."},
+      {t: "Brown the first half", m: 6, x: "Add half the mushrooms in one layer and leave them for 4 minutes, then stir and brown them for 2 more. Tip them onto a plate."},
+      {t: "Brown the second half", m: 6, x: "Add the rest of the oil and do the same with the other half. Salt all the mushrooms lightly."},
+      {t: "Soften the vegetables", m: 8, x: "Turn the heat to medium. Melt the butter and cook the shallots and carrots until the shallots are golden at the edges. Add the garlic for the last minute."},
+      {t: "Tomato paste and flour", m: 2, x: "Stir until the paste turns a shade darker."},
+      {t: "Add the wine", m: 3, x: "Pour it in, scrape up the brown bits from the bottom and let it bubble."},
+      {t: "Simmer", m: 30, x: "Add the stock, soy sauce, thyme, {x:bay leaf|bay leaves} and the mushrooms with their juices. Set the lid on slightly open and simmer gently until the carrots are tender."},
+      {t: "Finish", x: "Take out the thyme stalks and the {x:bay leaf|bay leaves}. Season with salt and pepper and scatter parsley over the top."}
+    ],
+    notes: [
+      "Browning the mushrooms in two batches matters. Crowded mushrooms steam instead of browning, and the browning is where the flavour comes from.",
+      "Cook with a light, fruity red you'd happily drink.",
+      "It tastes even better the next day. If the pot isn't enamelled, move leftovers into a bowl, because wine shouldn't sit in bare iron."
+    ]
+  },
+  {
+    id: "cherry-tomato-pasta",
+    icon: "tomatoes",
+    title: "Blistered cherry tomato pasta with lemon ricotta",
+    lede: "Cherry tomatoes charred in a very hot pan until they burst into a sweet sauce, with garlic, chili and lemon ricotta on top.",
+    time: "About 30 minutes",
+    kit: "Small cast iron pan",
+    base: 2, min: 1, max: 4, by: 1,
+    ing: [
+      {id: "pasta", q: 200, u: "g", n: "spaghetti or rigatoni", k: "pasta"},
+      {id: "tomatoes", q: 400, u: "g", n: "cherry tomatoes", k: "cherry tomatoes"},
+      {id: "oil", q: 2, u: "tbsp", n: "olive oil", k: "olive oil"},
+      {id: "garlic", q: 3, u: "", n: "garlic clove", np: "garlic cloves", k: "garlic clove", kp: "garlic cloves"},
+      {id: "chili", n: "a pinch of chili flakes", k: "chili flakes"},
+      {id: "season", n: "salt and black pepper", k: "salt and pepper"},
+      {id: "ricotta", q: 125, u: "g", n: "ricotta", k: "ricotta"},
+      {id: "lemon", n: "zest of {x:half an unwaxed lemon|1 unwaxed lemon}", k: "lemon zest"},
+      {id: "cheese", q: 20, u: "g", n: "Parmesan or vegetarian hard cheese, grated", k: "Parmesan"},
+      {id: "basil", n: "a handful of basil leaves", k: "basil"}
+    ],
+    steps: [
+      {t: "Put the water on", x: "Bring a big pot of water to the boil and salt it well."},
+      {t: "Lemon ricotta", x: "Stir the ricotta with the lemon zest, a pinch of salt and some pepper. Slice the garlic thinly."},
+      {t: "Heat the pan", m: 3, x: "When the water boils, heat the small cast iron over medium-high heat."},
+      {t: "Start the pasta", m: 10, x: "Add the pasta to the water, then go straight on to the tomatoes."},
+      {t: "Blister the tomatoes", m: 8, x: "{x:|If they don't all fit in one layer, blister them in batches. }Add {n:1 tbsp} oil and the whole tomatoes. Leave them for 3 minutes, then shake the pan now and then until they're blackened in spots and bursting."},
+      {t: "Garlic and chili", m: 1, x: "Turn the heat to medium, push the tomatoes to one side and add the rest of the oil, the garlic and the chili. Fry until the garlic is pale gold."},
+      {t: "Make it saucy", m: 2, x: "Squash the tomatoes with a spoon and add {n:0.5 tsp} salt and {n:4 tbsp} pasta water."},
+      {t: "Toss", x: "Keep a cup of pasta water and drain the pasta. Toss it in its pot with the sauce, the Parmesan and a splash of the pasta water, then tear in the basil."},
+      {t: "Serve", x: "Top each bowl with spoonfuls of the lemon ricotta."}
+    ],
+    notes: [
+      "Tomatoes are acidic, so take the sauce out of the pan once it's done.",
+      "For more than 2 servings, blister the tomatoes in batches.",
+      "In winter, cherry tomatoes on the vine taste best. Add a pinch of sugar if they're sour."
     ]
   }
 ];

@@ -15,7 +15,21 @@ const ICON = {
   stop: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
   check: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pumpkin: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-width="3.5"><ellipse cx="-22" cy="-30" rx="24" ry="29" fill="#E8792B"/><ellipse cx="22" cy="-30" rx="24" ry="29" fill="#C95A17"/><ellipse cx="0" cy="-31" rx="24" ry="31" fill="#F08A35"/><path d="M-34 -46 Q-40 -30 -35 -14" stroke="#FFB271" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-3 -60 Q-4 -72 4 -78 L9 -74 Q3 -69 4 -60 Z" fill="#7A5A2A" stroke-width="3" stroke-linejoin="round"/><path d="M4 -66 Q16 -77 25 -68 Q16 -61 6 -64 Z" fill="#3F7D3A" stroke-width="2.5" stroke-linejoin="round"/></g></svg>',
-  pot: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-12 -66 Q-18 -71 -12 -77"/><path d="M12 -66 Q6 -71 12 -77"/></g><g stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round"><path d="M-34 -36 H-41 Q-46 -36 -46 -31 V-28 Q-46 -23 -41 -23 H-34 M34 -36 H41 Q46 -36 46 -31 V-28 Q46 -23 41 -23 H34" fill="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="#C42A40"/><path d="M14 -40 H31 V-18 Q31 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#9E1B2E" stroke="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="none"/><path d="M-38 -45 Q-34 -58 0 -60 Q34 -58 38 -45 Z" fill="#D93A50"/><rect x="-41" y="-47" width="82" height="7" rx="3.5" fill="#A8152B"/><path d="M-7 -59 Q-7 -67 0 -67 Q7 -67 7 -59 Z" fill="#2E2A28"/></g><g fill="none" stroke="#FF8A95" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M-24 -52 Q-14 -56 -3 -57"/><path d="M-26 -34 Q-28 -20 -22 -9"/></g></svg>'
+  pot: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-12 -66 Q-18 -71 -12 -77"/><path d="M12 -66 Q6 -71 12 -77"/></g><g stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round"><path d="M-34 -36 H-41 Q-46 -36 -46 -31 V-28 Q-46 -23 -41 -23 H-34 M34 -36 H41 Q46 -36 46 -31 V-28 Q46 -23 41 -23 H34" fill="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="#C42A40"/><path d="M14 -40 H31 V-18 Q31 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#9E1B2E" stroke="none"/><path d="M-34 -42 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18 Z" fill="none"/><path d="M-38 -45 Q-34 -58 0 -60 Q34 -58 38 -45 Z" fill="#D93A50"/><rect x="-41" y="-47" width="82" height="7" rx="3.5" fill="#A8152B"/><path d="M-7 -59 Q-7 -67 0 -67 Q7 -67 7 -59 Z" fill="#2E2A28"/></g><g fill="none" stroke="#FF8A95" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M-24 -52 Q-14 -56 -3 -57"/><path d="M-26 -34 Q-28 -20 -22 -9"/></g></svg>',
+  /* the stainless steel pan, seen from above, with three dumplings golden on the bottom */
+  dumplings: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-17 -62 Q-23 -67 -17 -73"/><path d="M9 -62 Q3 -67 9 -73"/></g><g stroke="#4A2B26" stroke-linecap="round" stroke-linejoin="round"><path d="M27 -45 L42 -65" stroke-width="11"/><path d="M27 -45 L42 -65" stroke="#A9B4BC" stroke-width="4.5"/><ellipse cx="-5" cy="-29" rx="37" ry="21" fill="#8C98A1" stroke-width="3.5"/><ellipse cx="-5" cy="-36" rx="38" ry="22" fill="#D6DDE2" stroke-width="3.5"/><ellipse cx="-5" cy="-34.5" rx="32.5" ry="17.5" fill="#B3BEC6" stroke="none"/><path d="M-35 -45 Q-24 -53 -9 -55" fill="none" stroke="#fff" stroke-width="2.2" opacity=".8"/>' +
+    [[-18, -36], [9, -36], [-4, -24]].map(([x, y]) => '<g transform="translate(' + x + " " + y + ')"><path d="M-12.5 0 C-12.5 -13 -6.5 -18.5 0 -18.5 C6.5 -18.5 12.5 -13 12.5 0 Z" fill="#F6E7C6" stroke="none"/><path d="M-12.5 -3.2 Q0 -1.6 12.5 -3.2 V0 H-12.5 Z" fill="#E3A23C" stroke="none"/><path d="M-5.5 -15.8 q1.5 2.8 0 5.6 M0 -17.2 q1.5 2.8 0 5.6 M5.5 -15.8 q1.5 2.8 0 5.6" fill="none" stroke="#C9A86E" stroke-width="1.6"/><path d="M-12.5 0 C-12.5 -13 -6.5 -18.5 0 -18.5 C6.5 -18.5 12.5 -13 12.5 0 Z" fill="none" stroke-width="2.6"/></g>').join("") +
+    '</g></svg>',
+  /* the large cast iron pot, lid off, with the red wine stew, mushrooms, carrots and thyme */
+  stew: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-12 -60 Q-18 -65 -12 -71"/><path d="M12 -60 Q6 -65 12 -71"/></g><g stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-35 -32 H-41 Q-46 -32 -46 -27 V-24 Q-46 -19 -41 -19 H-35 M35 -32 H41 Q46 -32 46 -27 V-24 Q46 -19 41 -19 H35" fill="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40 Z" fill="#57514E"/><path d="M14 -36 H32 V-18 Q32 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#45403D" stroke="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40" fill="none"/><path d="M-27 -26 Q-29 -16 -23 -8" fill="none" stroke="#8F8884" stroke-width="3"/><ellipse cx="0" cy="-40" rx="37" ry="14" fill="#76706C"/><path d="M-24 -48 Q-12 -51.8 4 -51.8" fill="none" stroke="#A39B97" stroke-width="2.2"/><ellipse cx="0" cy="-39" rx="31" ry="10.5" fill="#7A2B2E" stroke="none"/><g fill="#E8792B" stroke-width="2"><ellipse cx="-25" cy="-35.5" rx="4.8" ry="2.7"/><ellipse cx="0" cy="-31.5" rx="5" ry="2.8"/></g>' +
+    [[-11, -38], [12, -39]].map(([x, y]) => '<g transform="translate(' + x + " " + y + ') scale(1.2)"><path d="M-8 0 Q-8 -9 0 -9 Q8 -9 8 0 Q5 -1 3 -.6 V3.6 Q0 4.6 -3 3.6 V-.6 Q-5 -1 -8 0 Z" fill="#EAD9BC" stroke-width="1.9"/><path d="M-6.2 -1.4 Q-6 -7.2 0 -7.2 Q6 -7.2 6.2 -1.4" fill="none" stroke="#A8784E" stroke-width="1.7"/></g>').join("") +
+    '<path d="M21 -45 Q25 -41 27 -35" fill="none" stroke="#3F7D3A" stroke-width="1.8"/><g fill="#3F7D3A" stroke="none"><ellipse cx="22.5" cy="-42.5" rx="2.3" ry="1.3" transform="rotate(-35 22.5 -42.5)"/><ellipse cx="26.5" cy="-41" rx="2.3" ry="1.3" transform="rotate(35 26.5 -41)"/><ellipse cx="24.5" cy="-37.5" rx="2.3" ry="1.3" transform="rotate(-35 24.5 -37.5)"/></g></g></svg>',
+  /* the small cast iron pan, seen from above, with blistered cherry tomatoes and a basil leaf */
+  tomatoes: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-linecap="round" stroke-linejoin="round"><path d="M25 -44 L41 -64" stroke-width="12"/><path d="M25 -44 L41 -64" stroke="#76706C" stroke-width="5.5"/><circle cx="38.4" cy="-60.8" r="1.8" fill="#4A2B26" stroke="none"/><path d="M-36 -46 Q-46 -49 -47 -42 Q-47 -36 -38 -37" fill="#57514E" stroke-width="3"/><ellipse cx="-5" cy="-29" rx="35" ry="20" fill="#57514E" stroke-width="3.5"/><ellipse cx="-5" cy="-36" rx="36" ry="21" fill="#76706C" stroke-width="3.5"/><ellipse cx="-5" cy="-34.5" rx="30.5" ry="16.5" fill="#3E3936" stroke="none"/><path d="M-33 -45 Q-23 -52.5 -9 -53.8" fill="none" stroke="#A39B97" stroke-width="2"/><g stroke-width="2.4">' +
+    [[-22, -40, "#D7263D"], [-7, -44, "#C42A40"], [8, -40, "#D7263D"], [-16, -28, "#E23A4E"], [0, -28, "#D7263D"], [14, -29, "#C42A40"]].map(([x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + c + '"/>').join("") +
+    '</g><g fill="#3B1D17" stroke="none" opacity=".85"><ellipse cx="-19" cy="-42.5" rx="2.3" ry="1.5"/><ellipse cx="-4" cy="-46" rx="1.8" ry="1.2"/><ellipse cx="-13" cy="-25.5" rx="2.4" ry="1.5"/><ellipse cx="16.5" cy="-31" rx="1.8" ry="1.2"/><ellipse cx="3" cy="-25" rx="1.6" ry="1.1"/></g><g fill="#fff" opacity=".75" stroke="none">' +
+    [[-22, -40], [-7, -44], [8, -40], [-16, -28], [0, -28], [14, -29]].map(([x, y]) => '<circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="1.7"/>').join("") +
+    '</g><path d="M4 -20 Q12 -28 21 -24 Q13 -16 4 -20 Z" fill="#3F7D3A" stroke-width="2"/><path d="M6.5 -20.5 Q12 -23 18.5 -23.8" fill="none" stroke="#7FBF78" stroke-width="1.2"/></g></svg>'
 };
 
 /* ── saved state: text size, timers, and per recipe servings and ticks ── */
@@ -51,15 +65,24 @@ function ingName(g, amt, inStep) {
   if (inStep) return many && g.kp ? g.kp : g.k;
   return many && g.np ? g.np : g.n;
 }
+/* {x:one|several}: the first text at the base servings, the second above them (the second can be empty) */
+function pick(rc, b) { const [one, more] = b.split("|"); return rs(rc).serv > rc.base && more !== undefined ? more : one; }
 function fill(rc, x) {
   const d = rs(rc), f = d.serv / rc.base;
   return esc(x).replace(/\{(i|n|x):([^}]*)\}/g, (m, a, b) => {
-    if (a === "x") { const [one, more] = b.split("|"); return d.serv > rc.base ? (more || one) : one; }
-    if (a === "i") { const g = rc.ing.find(z => z.id === b); if (!g) return m; const v = g.q * f; return '<b class="amt">' + nice(v, g.u) + "</b> " + esc(ingName(g, v, true)); }
+    if (a === "x") return pick(rc, b);
+    if (a === "i") { const g = rc.ing.find(z => z.id === b); if (!g) return m; const v = g.q * f; return (g.q != null ? '<b class="amt">' + nice(v, g.u) + "</b> " : "") + fillName(rc, ingName(g, v, true)); }
     const [num, unit] = b.split(" ");
     return '<b class="amt">' + nice(+num * f, unit || "") + "</b>";
   });
 }
+/* ingredient names can hold {x:...} and {n:...} too, without the bold */
+function fillName(rc, s) {
+  const f = rs(rc).serv / rc.base;
+  return esc(s).replace(/\{(n|x):([^}]*)\}/g, (m, a, b) => { if (a === "x") return pick(rc, b); const [num, unit] = b.split(" "); return nice(+num * f, unit || ""); });
+}
+/* "Serves 2", or "Serves 2 (about 24 dumplings)" when the recipe says what it makes */
+const servText = (r, d) => "Serves " + d.serv + (r.makes ? " (about " + Math.round(r.makes[0] * d.serv / r.base) + " " + r.makes[1] + ")" : "");
 
 /* ── QR codes, drawn here so every recipe gets one ── */
 function qrSVG(text, label) {
@@ -326,11 +349,11 @@ function viewInstall() {
 function viewRecipe(r) {
   current = r.id; rc = r;
   const d = rs(r);
-  hero({back: true, title: r.title, lede: r.lede, meta: [{t: "Serves " + d.serv, id: "mServ"}, {t: r.time}, r.oven && {t: r.oven}, r.kit && {t: r.kit}].filter(Boolean), acts: '<button class="btn gold" data-act="cook">Cook step by step</button>', doc: r.title + ", Bubutchki's Kitchen"});
+  hero({back: true, title: r.title, lede: r.lede, meta: [{t: servText(r, d), id: "mServ"}, {t: r.time}, r.oven && {t: r.oven}, r.kit && {t: r.kit}].filter(Boolean), acts: '<button class="btn gold" data-act="cook">Cook step by step</button>', doc: r.title + ", Bubutchki's Kitchen"});
   view.innerHTML =
     '<div class="main"><section class="ing" aria-labelledby="ingH"><div class="ph"><h2 id="ingH">Ingredients</h2>' +
     '<div class="serv" role="group" aria-label="Servings"><button class="round" data-act="minus" aria-label="Fewer servings">−</button><output id="serv" aria-live="polite"></output><button class="round" data-act="plus" aria-label="More servings">+</button></div></div>' +
-    '<ul class="ilist" id="ingL"></ul><button class="link" data-act="clearIng">Untick all ingredients</button></section>' +
+    '<div id="ingL"></div><button class="link" data-act="clearIng">Untick all ingredients</button></section>' +
     '<section aria-labelledby="stH"><div class="ph"><h2 id="stH">Steps</h2></div><ol class="slist" id="stepL"></ol></section></div>' +
     '<div class="wrap split nin"><div><h2>Good to know</h2><ul>' + r.notes.map(n => "<li>" + fill(r, n) + "</li>").join("") +
     "<li>You can run several timers at once. If your phone locks the screen, the alarm goes off as soon as you open the page again.</li></ul>" +
@@ -350,8 +373,12 @@ function paintRecipe() {
   if (!rc) return;
   const d = rs(rc), f = d.serv / rc.base;
   $("serv").textContent = d.serv + (d.serv === 1 ? " serving" : " servings");
-  const m = $("mServ"); if (m) m.textContent = "Serves " + d.serv;
-  $("ingL").innerHTML = rc.ing.map(g => { const v = g.q * f; return '<li><label><input type="checkbox" id="g-' + g.id + '" data-g="' + g.id + '"' + (d.got.includes(g.id) ? " checked" : "") + '><span><b class="amt">' + nice(v, g.u) + "</b> " + esc(ingName(g, v, false)) + "</span></label></li>"; }).join("");
+  const m = $("mServ"); if (m) m.textContent = servText(rc, d);
+  const li = g => { const v = g.q * f; return '<li><label><input type="checkbox" id="g-' + g.id + '" data-g="' + g.id + '"' + (d.got.includes(g.id) ? " checked" : "") + "><span>" + (g.q != null ? '<b class="amt">' + nice(v, g.u) + "</b> " : "") + fillName(rc, ingName(g, v, false)) + "</span></label></li>"; };
+  /* {h: "..."} in the ingredients starts a new group with its own heading, like the two dips */
+  const groups = [];
+  rc.ing.forEach(g => { if (g.h != null) groups.push({h: g.h, list: []}); else { if (!groups.length) groups.push({h: "", list: []}); groups[groups.length - 1].list.push(g); } });
+  $("ingL").innerHTML = groups.map((G, k) => (G.h ? '<h3 class="igrp" id="igrp' + k + '">' + esc(G.h) + "</h3>" : "") + '<ul class="ilist"' + (G.h ? ' aria-labelledby="igrp' + k + '"' : "") + ">" + G.list.map(li).join("") + "</ul>").join("");
   $("stepL").innerHTML = rc.steps.map((s, i) => stepHTML(rc, s, i)).join("");
   if (cook.open) paintCook(false);
   paintTimers();
