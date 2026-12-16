@@ -146,6 +146,14 @@ dialog::backdrop{background:rgba(4,18,12,.72)}
 #alarm p{font-size:1.3rem;margin:.4em 0 1em}
 #alarm .btn{width:100%;min-height:64px;font-size:1.25rem}
 .acat{width:150px;height:166px;margin:0 auto;display:block}
+/* the camera view for scanning recipe codes */
+#scan{width:100%;height:100%;max-width:none;max-height:none;margin:0;background:#06140e;color:#fff}
+.scan{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) max(20px,env(safe-area-inset-bottom,0px))}
+.scan h2{margin:0;font-size:1.5rem}
+.sview{position:relative;overflow:hidden;border-radius:24px;background:#000;max-width:820px;width:100%;margin:0 auto}
+.sview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sframe{position:absolute;inset:0;margin:auto;width:min(62vw,62vh,300px);aspect-ratio:1;border:4px solid var(--gold);border-radius:26px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+.smsg{margin:0;text-align:center;font-size:1.2rem;min-height:2.6em}
 .acat .hop{animation:jump .9s ease-in-out infinite}
 @keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.1,.88)}50%{transform:translateY(-16px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.08,.9)}}
 

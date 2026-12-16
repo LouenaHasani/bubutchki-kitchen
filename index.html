@@ -163,6 +163,14 @@
   <button class="btn red" data-act="stop">Stop the alarm</button>
 </dialog>
 
+<dialog id="scan" aria-labelledby="sT">
+  <div class="scan">
+    <div class="ctop"><h2 id="sT">Scan a recipe code</h2><button class="btn" data-act="scanClose">Close</button></div>
+    <div class="sview"><video id="sV" playsinline muted autoplay aria-hidden="true"></video><div class="sframe" aria-hidden="true"></div></div>
+    <p class="smsg" id="sM" role="status">Point the camera at a recipe's QR code.</p>
+  </div>
+</dialog>
+
 <script src="qr.js"></script>
 <script src="recipes.js"></script>
 <script src="app.js"></script>

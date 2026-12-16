@@ -201,9 +201,10 @@ window.RECIPES = [
     id: "cherry-tomato-pasta",
     icon: "tomatoes",
     title: "Blistered cherry tomato pasta with lemon ricotta",
-    lede: "Cherry tomatoes charred in a very hot pan until they burst into a sweet sauce, with garlic, chili and lemon ricotta on top.",
-    time: "About 30 minutes",
-    kit: "Small cast iron pan",
+    lede: "Cherry tomatoes baked in a hot oven until they burst into a sweet sauce, with garlic, chili and lemon ricotta on top.",
+    time: "About 45 minutes",
+    oven: "Oven 220°C, fan 200°C",
+    kit: "Small cast iron pot",
     base: 2, min: 1, max: 4, by: 1,
     ing: [
       {id: "pasta", q: 200, u: "g", n: "spaghetti or rigatoni", k: "pasta"},
@@ -218,20 +219,21 @@ window.RECIPES = [
       {id: "basil", n: "a handful of basil leaves", k: "basil"}
     ],
     steps: [
-      {t: "Put the water on", x: "Bring a big pot of water to the boil and salt it well."},
-      {t: "Lemon ricotta", x: "Stir the ricotta with the lemon zest, a pinch of salt and some pepper. Slice the garlic thinly."},
-      {t: "Heat the pan", m: 3, x: "When the water boils, heat the small cast iron over medium-high heat."},
-      {t: "Start the pasta", m: 10, x: "Add the pasta to the water, then go straight on to the tomatoes."},
-      {t: "Blister the tomatoes", m: 8, x: "{x:|If they don't all fit in one layer, blister them in batches. }Add {n:1 tbsp} oil and the whole tomatoes. Leave them for 3 minutes, then shake the pan now and then until they're blackened in spots and bursting."},
-      {t: "Garlic and chili", m: 1, x: "Turn the heat to medium, push the tomatoes to one side and add the rest of the oil, the garlic and the chili. Fry until the garlic is pale gold."},
-      {t: "Make it saucy", m: 2, x: "Squash the tomatoes with a spoon and add {n:0.5 tsp} salt and {n:4 tbsp} pasta water."},
+      {t: "Heat the oven", x: "Heat the oven to 220°C (200°C fan) with a shelf in the middle."},
+      {t: "Fill the pot", x: "Peel the garlic and press each clove flat with the side of a knife. Put the whole tomatoes, the garlic, the oil, the chili, {n:0.5 tsp} salt and some pepper in the {x:small|large} cast iron pot and stir so everything is coated. Push the garlic down between the tomatoes so it doesn't burn."},
+      {t: "Bake", m: 30, x: "Put the pot in the oven without the lid and bake until the tomatoes have burst and are browned in spots."},
+      {t: "Put the water on", x: "While the tomatoes bake, bring a big pot of water to the boil and salt it well."},
+      {t: "Lemon ricotta", x: "Stir the ricotta with the lemon zest, a pinch of salt and some pepper."},
+      {t: "Start the pasta", m: 10, x: "When the tomatoes have about 10 minutes left, add the pasta to the water."},
+      {t: "Make it saucy", x: "Take the pot out with oven gloves, because the handles are very hot. Squash the tomatoes and garlic with a spoon and stir in {n:4 tbsp} pasta water."},
       {t: "Toss", x: "Keep a cup of pasta water and drain the pasta. Toss it in its pot with the sauce, the Parmesan and a splash of the pasta water, then tear in the basil."},
       {t: "Serve", x: "Top each bowl with spoonfuls of the lemon ricotta."}
     ],
     notes: [
-      "Tomatoes are acidic, so take the sauce out of the pan once it's done.",
-      "For more than 2 servings, blister the tomatoes in batches.",
-      "In winter, cherry tomatoes on the vine taste best. Add a pinch of sugar if they're sour."
+      "If your oven has a grill, switch it on for the last 3 minutes so the tops char.",
+      "For more than 2 servings, bake the tomatoes in the large cast iron pot.",
+      "In winter, cherry tomatoes on the vine taste best. Add a pinch of sugar if they're sour.",
+      "Let the pot cool a little before you wash it. Cold water in a very hot cast iron pot can crack the enamel."
     ]
   }
 ];

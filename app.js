@@ -24,12 +24,12 @@ const ICON = {
   stew: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-12 -60 Q-18 -65 -12 -71"/><path d="M12 -60 Q6 -65 12 -71"/></g><g stroke="#4A2B26" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-35 -32 H-41 Q-46 -32 -46 -27 V-24 Q-46 -19 -41 -19 H-35 M35 -32 H41 Q46 -32 46 -27 V-24 Q46 -19 41 -19 H35" fill="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40 Z" fill="#57514E"/><path d="M14 -36 H32 V-18 Q32 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#45403D" stroke="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40" fill="none"/><path d="M-27 -26 Q-29 -16 -23 -8" fill="none" stroke="#8F8884" stroke-width="3"/><ellipse cx="0" cy="-40" rx="37" ry="14" fill="#76706C"/><path d="M-24 -48 Q-12 -51.8 4 -51.8" fill="none" stroke="#A39B97" stroke-width="2.2"/><ellipse cx="0" cy="-39" rx="31" ry="10.5" fill="#7A2B2E" stroke="none"/><g fill="#E8792B" stroke-width="2"><ellipse cx="-25" cy="-35.5" rx="4.8" ry="2.7"/><ellipse cx="0" cy="-31.5" rx="5" ry="2.8"/></g>' +
     [[-11, -38], [12, -39]].map(([x, y]) => '<g transform="translate(' + x + " " + y + ') scale(1.2)"><path d="M-8 0 Q-8 -9 0 -9 Q8 -9 8 0 Q5 -1 3 -.6 V3.6 Q0 4.6 -3 3.6 V-.6 Q-5 -1 -8 0 Z" fill="#EAD9BC" stroke-width="1.9"/><path d="M-6.2 -1.4 Q-6 -7.2 0 -7.2 Q6 -7.2 6.2 -1.4" fill="none" stroke="#A8784E" stroke-width="1.7"/></g>').join("") +
     '<path d="M21 -45 Q25 -41 27 -35" fill="none" stroke="#3F7D3A" stroke-width="1.8"/><g fill="#3F7D3A" stroke="none"><ellipse cx="22.5" cy="-42.5" rx="2.3" ry="1.3" transform="rotate(-35 22.5 -42.5)"/><ellipse cx="26.5" cy="-41" rx="2.3" ry="1.3" transform="rotate(35 26.5 -41)"/><ellipse cx="24.5" cy="-37.5" rx="2.3" ry="1.3" transform="rotate(-35 24.5 -37.5)"/></g></g></svg>',
-  /* the small cast iron pan, seen from above, with blistered cherry tomatoes and a basil leaf */
-  tomatoes: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g stroke="#4A2B26" stroke-linecap="round" stroke-linejoin="round"><path d="M25 -44 L41 -64" stroke-width="12"/><path d="M25 -44 L41 -64" stroke="#76706C" stroke-width="5.5"/><circle cx="38.4" cy="-60.8" r="1.8" fill="#4A2B26" stroke="none"/><path d="M-36 -46 Q-46 -49 -47 -42 Q-47 -36 -38 -37" fill="#57514E" stroke-width="3"/><ellipse cx="-5" cy="-29" rx="35" ry="20" fill="#57514E" stroke-width="3.5"/><ellipse cx="-5" cy="-36" rx="36" ry="21" fill="#76706C" stroke-width="3.5"/><ellipse cx="-5" cy="-34.5" rx="30.5" ry="16.5" fill="#3E3936" stroke="none"/><path d="M-33 -45 Q-23 -52.5 -9 -53.8" fill="none" stroke="#A39B97" stroke-width="2"/><g stroke-width="2.4">' +
-    [[-22, -40, "#D7263D"], [-7, -44, "#C42A40"], [8, -40, "#D7263D"], [-16, -28, "#E23A4E"], [0, -28, "#D7263D"], [14, -29, "#C42A40"]].map(([x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + c + '"/>').join("") +
-    '</g><g fill="#3B1D17" stroke="none" opacity=".85"><ellipse cx="-19" cy="-42.5" rx="2.3" ry="1.5"/><ellipse cx="-4" cy="-46" rx="1.8" ry="1.2"/><ellipse cx="-13" cy="-25.5" rx="2.4" ry="1.5"/><ellipse cx="16.5" cy="-31" rx="1.8" ry="1.2"/><ellipse cx="3" cy="-25" rx="1.6" ry="1.1"/></g><g fill="#fff" opacity=".75" stroke="none">' +
-    [[-22, -40], [-7, -44], [8, -40], [-16, -28], [0, -28], [14, -29]].map(([x, y]) => '<circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="1.7"/>').join("") +
-    '</g><path d="M4 -20 Q12 -28 21 -24 Q13 -16 4 -20 Z" fill="#3F7D3A" stroke-width="2"/><path d="M6.5 -20.5 Q12 -23 18.5 -23.8" fill="none" stroke="#7FBF78" stroke-width="1.2"/></g></svg>'
+  /* the small cast iron pot, a smaller version of the big one, lid off and heaped with baked cherry tomatoes and a basil leaf */
+  tomatoes: '<svg viewBox="-50 -84 100 88" aria-hidden="true"><g fill="none" stroke="#7d968a" stroke-width="3" stroke-linecap="round"><path d="M-10 -53 Q-16 -58 -10 -64"/><path d="M10 -53 Q4 -58 10 -64"/></g><g transform="scale(.84)" stroke="#4A2B26" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-35 -32 H-41 Q-46 -32 -46 -27 V-24 Q-46 -19 -41 -19 H-35 M35 -32 H41 Q46 -32 46 -27 V-24 Q46 -19 41 -19 H35" fill="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40 Z" fill="#57514E"/><path d="M14 -36 H32 V-18 Q32 -3 16 -3 H8 Q19 -10 19 -26 Z" fill="#45403D" stroke="none"/><path d="M-35 -40 V-18 Q-35 0 -16 0 H16 Q35 0 35 -18 V-40" fill="none"/><path d="M-27 -26 Q-29 -16 -23 -8" fill="none" stroke="#8F8884" stroke-width="3.4"/><ellipse cx="0" cy="-40" rx="37" ry="14" fill="#76706C"/><path d="M-24 -48 Q-12 -51.8 4 -51.8" fill="none" stroke="#A39B97" stroke-width="2.6"/><ellipse cx="0" cy="-39" rx="31" ry="10.5" fill="#9E2A2B" stroke="none"/><g stroke-width="2.8">' +
+    [[-19, -42, "#C42A40"], [-5, -46, "#D7263D"], [10, -45, "#C42A40"], [23, -40, "#D7263D"], [-24, -35, "#E23A4E"], [-14, -34, "#D7263D"], [1, -34, "#E23A4E"], [15, -34, "#D7263D"]].map(([x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + c + '"/>').join("") +
+    '</g><g fill="#3B1D17" stroke="none" opacity=".85"><ellipse cx="-16" cy="-44.5" rx="2.4" ry="1.5"/><ellipse cx="-2" cy="-48" rx="1.9" ry="1.2"/><ellipse cx="25" cy="-42" rx="1.8" ry="1.2"/><ellipse cx="-11" cy="-31.5" rx="2.5" ry="1.6"/><ellipse cx="4" cy="-31" rx="1.7" ry="1.1"/></g><g fill="#fff" opacity=".75" stroke="none">' +
+    [[-19, -42], [-5, -46], [10, -45], [23, -40], [-24, -35], [-14, -34], [1, -34]].map(([x, y]) => '<circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="1.9"/>').join("") +
+    '</g><path d="M7 -30 Q15 -39 25 -34 Q16 -26 7 -30 Z" fill="#3F7D3A" stroke-width="2.4"/><path d="M9.5 -30.5 Q16 -33 22.5 -34" fill="none" stroke="#7FBF78" stroke-width="1.4"/></g></svg>'
 };
 
 /* ── saved state: text size, timers, and per recipe servings and ticks ── */
@@ -322,12 +322,13 @@ function hero(o) {
   document.title = o.doc;
 }
 const appBtn = () => standalone() ? "" : '<a class="btn gold" href="#install">Get the app</a>';
+const scanBtn = () => canScan() ? '<button class="btn' + (standalone() ? " gold" : "") + '" data-act="scan">Scan a recipe code</button>' : "";
 
 /* ── views ── */
 let current = "", rc = null;
 function viewHome() {
   current = "home"; rc = null;
-  hero({title: "Bubutchki's Kitchen", lede: "Christmas recipes with kitchen timers built in. Tap a recipe to start cooking.", acts: appBtn(), doc: "Bubutchki's Kitchen"});
+  hero({title: "Bubutchki's Kitchen", lede: "Christmas recipes with kitchen timers built in. Tap a recipe to start cooking.", acts: appBtn() + scanBtn(), doc: "Bubutchki's Kitchen"});
   view.innerHTML = '<div class="wrap"><h2>Recipes</h2><ul class="cards">' +
     RECIPES.map(r => '<li><a class="card" href="#' + r.id + '">' + (ICON[r.icon] || ICON.pumpkin) + '<span><h3>' + esc(r.title) + "</h3><p>" + esc(r.lede) + "</p><small>" + esc(r.time) + ", serves " + r.base + "</small></span></a></li>").join("") +
     "</ul>" + (standalone() ? "" :
@@ -399,11 +400,73 @@ function paintCook(focus) {
 }
 cook.addEventListener("close", () => { sleepOk(); paintRecipe(); });
 
+/* ── scanning a recipe's QR code from inside the app ──
+   iPhones always open a scanned web address in Safari, never in an app on the home screen. So the app has its own
+   scanner: the Scan button turns on the camera, and when it sees one of the Kitchen's codes the recipe opens right here.
+   jsqr.js reads the codes. It is only loaded when the scanner opens, and the service worker keeps it for offline use. */
+const scanDlg = $("scan"), scanV = $("sV"), scanMsg = $("sM");
+const canScan = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+let scanStream = null, scanT = null, scanCv = null, scanTry = 0;
+function loadReader() {
+  if (typeof window.jsQR === "function") return Promise.resolve();
+  return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "jsqr.js"; s.onload = ok; s.onerror = () => { s.remove(); bad(new Error("reader")); }; document.head.appendChild(s); });
+}
+function scanSay(t) { if (scanMsg.textContent !== t) scanMsg.textContent = t; }
+function stopCamera() { clearTimeout(scanT); scanT = null; if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } scanV.srcObject = null; }
+async function openScan() {
+  const go = ++scanTry;
+  scanSay("Point the camera at a recipe's QR code.");
+  openDlg(scanDlg);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}, audio: false});
+    if (go !== scanTry || !scanDlg.open) { stream.getTracks().forEach(t => t.stop()); return; }
+    scanStream = stream; scanV.srcObject = stream;
+    try { await scanV.play(); } catch (e) {}
+    await loadReader();
+    if (go === scanTry && scanDlg.open) scanLook();
+  } catch (e) {
+    if (go !== scanTry) return;
+    stopCamera();
+    scanSay(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "Bubutchki isn't allowed to use the camera. Allow camera access for the app, then tap Scan again." :
+      e && e.message === "reader" ? "The code reader didn't load. Open the app once with internet, then try again." : "The camera didn't start. Close this and try again.");
+  }
+}
+scanDlg.addEventListener("close", () => { scanTry++; stopCamera(); });
+function scanLook() {
+  scanT = null;
+  if (!scanStream || !scanDlg.open) return;
+  const v = scanV;
+  if (v.readyState >= 2 && v.videoWidth) {
+    const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+    if (!scanCv) scanCv = document.createElement("canvas");
+    if (scanCv.width !== w || scanCv.height !== h) { scanCv.width = w; scanCv.height = h; }
+    const cx = scanCv.getContext("2d", {willReadFrequently: true});
+    cx.drawImage(v, 0, 0, w, h);
+    const code = window.jsQR(cx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts: "dontInvert"});
+    if (code && code.data && scanned(code.data)) return;
+  }
+  scanT = setTimeout(scanLook, 150);
+}
+/* a Kitchen code is this site's address (the live site, or a copy of it) with a recipe's id after the # */
+function scanned(text) {
+  let u, id = "";
+  try { u = new URL(text, BASE); id = decodeURIComponent(u.hash.replace(/^#\/?/, "")); } catch (e) { return false; }
+  const ours = u.href.split("#")[0] === BASE || /\/bubutchki-kitchen\/(index\.html)?$/.test(u.pathname);
+  if (!ours) { scanSay("That code isn't one of Bubutchki's recipes. Try a recipe's QR code."); return false; }
+  closeDlg(scanDlg); purr(.9);
+  const r = findRecipe(id);
+  if (r) say("Opening " + r.title);
+  if (location.hash.replace(/^#\/?/, "") === id) route(); else location.hash = id ? "#" + id : "";
+  return true;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && scanDlg.open) closeDlg(scanDlg); });
+
 /* ── routing ── */
 let first = true;
 function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   if (cook.open) closeDlg(cook);
+  if (scanDlg.open) closeDlg(scanDlg);
   const r = findRecipe(h);
   if (r) viewRecipe(r); else if (h === "install") viewInstall(); else viewHome();
   if (!first) { scrollTo(0, 0); $("hTitle").focus({preventScroll: true}); }
@@ -422,6 +485,8 @@ document.addEventListener("click", e => {
   else if (a === "bigger" || a === "smaller") { st.fs = Math.min(SIZES.length - 1, Math.max(0, st.fs + (a === "bigger" ? 1 : -1))); setSize(); save(); }
   else if (a === "install" && deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; viewInstall(); }); }
   else if (a === "stop") stopAlarm();
+  else if (a === "scan") openScan();
+  else if (a === "scanClose") closeDlg(scanDlg);
   if (!rc) return;
   const d = rs(rc);
   if (a === "done") {
